@@ -4,13 +4,13 @@
 
 ## 选择组合
 
-| 组合 | 词卡范围 | 下载大小 | 离线录音 |
-| --- | --- | ---: | --- |
-| `lite-text` | 26,417 个精选核心词；保留完整词卡、词书归属和已有助记 | 45.84 MB | 无 |
-| `lite-audio` | 与 lite-text 相同 | 99.95 MB | 每个 lite 词都有 |
-| `core-text` | 全部 117,902 个核心词，包括全部 open-dictionary 词卡 | 96.68 MB | 无 |
-| `core-audio` | 与 core-text 相同 | 344.41 MB | 每个核心词都有 |
-| `full-text` | 全部 811,092 个词，核心词沿用学习层，非核心词保留已有基础内容 | 141.99 MB | 无 |
+| 组合         | 词卡范围                                                      |  下载大小 | 离线录音         |
+| ------------ | ------------------------------------------------------------- | --------: | ---------------- |
+| `lite-text`  | 26,417 个精选核心词；保留完整词卡、词书归属和已有助记         |  45.84 MB | 无               |
+| `lite-audio` | 与 lite-text 相同                                             |  99.95 MB | 每个 lite 词都有 |
+| `core-text`  | 全部 117,902 个核心词，包括全部 open-dictionary 词卡          |  96.68 MB | 无               |
+| `core-audio` | 与 core-text 相同                                             | 344.41 MB | 每个核心词都有   |
+| `full-text`  | 全部 811,092 个词，核心词沿用学习层，非核心词保留已有基础内容 | 141.99 MB | 无               |
 
 下载大小指首次安装所需全部文件，包含清单、来源和许可；1 MB = 1,000,000 字节。缓存复用后实际新增下载更少，安装后的索引另占磁盘空间。
 
@@ -29,6 +29,17 @@
 
 ## 一份词典如何供五种组合使用
 
+<!-- leximeet-diagram: figure-ebcda36963-01 -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/rendered/figure-ebcda36963-01.dark.svg">
+  <img src="diagrams/rendered/figure-ebcda36963-01.light.svg" alt="本节流程与关系图，明暗主题自适应">
+</picture>
+
+<details>
+<summary>查看和编辑 Mermaid 源码</summary>
+
+[图源文件](diagrams/figure-ebcda36963-01.mmd)
+
 ```mermaid
 flowchart LR
     L["lite 词卡"] --> C["core：lite + 核心差量"]
@@ -38,13 +49,16 @@ flowchart LR
     C -. "可选" .-> CA
 ```
 
-| 层 | 文件 | 作用 |
-| --- | --- | --- |
-| lite 词卡 | `entries-lite.jsonl.zst` | 五种组合共用 |
-| core 词卡差量 | `entries-core-delta.jsonl.zst` | 只含其余核心词 |
-| full 词卡差量 | `entries-full-delta-*.jsonl.zst` | 只含非核心词，按未压缩字节量均衡分片 |
-| lite 音频 | `audio-lite.index.jsonl.zst`、`audio-lite-*.pack` | 只含 lite 词的录音 |
-| core 音频差量 | `audio-core-delta.index.jsonl.zst`、`audio-core-delta-*.pack` | 只含其余核心词的录音 |
+</details>
+<!-- /leximeet-diagram -->
+
+| 层            | 文件                                                          | 作用                                 |
+| ------------- | ------------------------------------------------------------- | ------------------------------------ |
+| lite 词卡     | `entries-lite.jsonl.zst`                                      | 五种组合共用                         |
+| core 词卡差量 | `entries-core-delta.jsonl.zst`                                | 只含其余核心词                       |
+| full 词卡差量 | `entries-full-delta-*.jsonl.zst`                              | 只含非核心词，按未压缩字节量均衡分片 |
+| lite 音频     | `audio-lite.index.jsonl.zst`、`audio-lite-*.pack`             | 只含 lite 词的录音                   |
+| core 音频差量 | `audio-core-delta.index.jsonl.zst`、`audio-core-delta-*.pack` | 只含其余核心词的录音                 |
 
 JSONL 使用固定的 Zstandard 9 级压缩。每片能独立解压和校验，不能把多个文件当成一个 gzip 文件拼接。`.pack` 保留原始 Ogg 音频：合成录音使用 Opus，真人录音保留原始编码；索引中的 `shard`、`offset`、`bytes`、`sha256` 定位单词录音，无需解压整片。所有发布文件不超过 256 MiB。
 
@@ -57,13 +71,13 @@ JSONL 使用固定的 Zstandard 9 级压缩。每片能独立解压和校验，�
 3. 按哈希复用已有文件。缺失或校验失败的文件独立下载和重试；一个文件失败不需要重新下载其他成功文件。
 4. 全部校验通过后流式建索引，核对词量、目录及音频引用，再原子切换安装指针。失败时保留旧词包。
 
-| 升级 | 新增下载 |
-| --- | --- |
-| lite-text → lite-audio | lite 音频及音频来源文件 |
-| lite-text → core-text | core 词卡差量 |
+| 升级                    | 新增下载                    |
+| ----------------------- | --------------------------- |
+| lite-text → lite-audio  | lite 音频及音频来源文件     |
+| lite-text → core-text   | core 词卡差量               |
 | lite-audio → core-audio | core 词卡差量和核心音频差量 |
-| core-text → core-audio | 两层核心音频及音频来源文件 |
-| core → full-text | 非核心词卡分片 |
+| core-text → core-audio  | 两层核心音频及音频来源文件  |
+| core → full-text        | 非核心词卡分片              |
 
 core-audio → full-text 时已下载的录音可以继续留在缓存中，但 full-text 自身是无声组合。发布协议不做单文件的二进制补丁；跨版本只复用哈希相同的文件。0.0.2 的核心音频整包已在新版中重新分层，通常不能整文件复用。
 

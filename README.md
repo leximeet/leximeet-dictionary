@@ -24,17 +24,27 @@
 
 以 [open-dictionary v2.0](https://github.com/ahpxex/open-dictionary) 的学习词卡为主体，结合 ECDICT 的中文与缺词、Wiktionary 的部分功能词义项、CMUdict 音素和 WordNet 概念索引。0.0.2 又加入考试与专业词书，以及有来源的助记材料；每层数据保留来源，发布包附逐文件校验信息。
 
+## 文档导览
+
+| 你要解决的问题                     | 从哪里开始                                            |
+| ---------------------------------- | ----------------------------------------------------- |
+| 为客户端选择资源与下载组合         | [0.0.3 接入](docs/PACKAGES_0.0.3.md)                  |
+| 理解来源、稳定 ID、层和安装事务    | [架构与代码阅读](docs/ARCHITECTURE.md)                |
+| 实现查询、私人覆盖、资源缺失和升级 | [客户端集成](docs/CLIENT_INTEGRATION.md)              |
+| 阅读完整字段与真实样本             | [词条模型](docs/WORD_ENTRY_MODEL.md)                  |
+| 修改构建器、验证来源或维护发布     | [构建](docs/BUILD.md) · [来源锁](docs/SOURCE_LOCK.md) |
+
 ## 选择词包
 
 **[0.0.3 已正式发布](https://github.com/leximeet/leximeet-dictionary/releases/tag/v0.0.3)。** 五种组合共享词卡与音频文件，安装时建立本地索引。下表为首次安装所需的下载大小，包含清单、来源和许可文件，以十进制 MB 计（1 MB = 1,000,000 字节）；精确值见 Release 的 `release.json`。
 
-| 0.0.3 组合 | 词条 | 下载大小 | 离线录音 |
-| --- | ---: | ---: | --- |
-| **lite-text** | 26,417 | **45.84 MB** | 无 |
-| **lite-audio** | 26,417 | **99.95 MB** | 每词都有 |
-| core-text | 117,902 | 96.68 MB | 无 |
-| core-audio | 117,902 | 344.41 MB | 每词都有 |
-| full-text | 811,092 | 141.99 MB | 无 |
+| 0.0.3 组合     |    词条 |     下载大小 | 离线录音 |
+| -------------- | ------: | -----------: | -------- |
+| **lite-text**  |  26,417 | **45.84 MB** | 无       |
+| **lite-audio** |  26,417 | **99.95 MB** | 每词都有 |
+| core-text      | 117,902 |     96.68 MB | 无       |
+| core-audio     | 117,902 |    344.41 MB | 每词都有 |
+| full-text      | 811,092 |    141.99 MB | 无       |
 
 lite 适合端侧内置：先保留 23 个学习目录的全部成员和高频功能词，再按历史词频补入，使两包各自严格小于 100 MB；入选词保留完整词卡。core 包含全部 open-dictionary 词卡，其中 84,491 个核心词已有助记。full 的非核心差量分为 11 片；全词有声的 full-audio 留到 1.0.0。安装后还需要索引空间，**下载大小不等于安装占用**。详见[词包与接入](docs/PACKAGES_0.0.3.md)、[发布任务](docs/TASKS_0.0.3.md)和[开发路线](docs/ROADMAP.md)。
 
@@ -42,13 +52,13 @@ lite 适合端侧内置：先保留 23 个学习目录的全部成员和高频�
 
 ## 为什么做这份词典
 
-| 能力 | open-dictionary v2.0 | ECDICT | LexiMeet Dictionary |
-| --- | --- | --- | --- |
-| 词条 | 84,212 条策展词卡 | 770,611 行原始 CSV | 核心版收齐主词卡；完整版合并为 811,092 条 |
+| 能力       | open-dictionary v2.0 | ECDICT                   | LexiMeet Dictionary                                  |
+| ---------- | -------------------- | ------------------------ | ---------------------------------------------------- |
+| 词条       | 84,212 条策展词卡    | 770,611 行原始 CSV       | 核心版收齐主词卡；完整版合并为 811,092 条            |
 | 释义与标签 | 逐义解释、领域与用法 | 中文回退、词条级考试标签 | 保留义项与词条各自的作用域，不把补充译文覆盖成主释义 |
-| 学习 | 词卡中的短助记 | 考试标签与历史词频 | 有序词书、专业目录及独立的助记材料 |
-| 发音 | IPA 与在线音频线索 | 旧式音标字段 | IPA/ARPABET 分开记录，核心词逐词离线发音 |
-| 交付 | 上游数据格式 | CSV | 压缩 JSONL、共享分片与逐文件 SHA-256；安装时建索引 |
+| 学习       | 词卡中的短助记       | 考试标签与历史词频       | 有序词书、专业目录及独立的助记材料                   |
+| 发音       | IPA 与在线音频线索   | 旧式音标字段             | IPA/ARPABET 分开记录，核心词逐词离线发音             |
+| 交付       | 上游数据格式         | CSV                      | 压缩 JSONL、共享分片与逐文件 SHA-256；安装时建索引   |
 
 ECDICT 补词多数没有人工整理的逐义解释，WordNet 概念也尚未与具体义项自动对齐；词遇不会把这些内容伪装成已审校词义。来源和数量见[词典总览](docs/DICTIONARY_OVERVIEW.md)。
 
@@ -75,15 +85,15 @@ python3 -m leximeet_dictionary package-install downloads/v0.0.3 \
 
 ## 来源与致谢
 
-| 项目 | 对词遇的贡献 |
-| --- | --- |
-| [open-dictionary](https://github.com/ahpxex/open-dictionary) 与 English Wiktionary 贡献者 | 主词卡、例句、词义与同版审计信息 |
-| [Wiktextract / Kaikki](https://kaikki.org/dictionary/) | 主词库缺少的高频功能词义项 |
-| [ECDICT](https://github.com/skywind3000/ECDICT) | 中文回退、缺词、考试标签与历史词频 |
-| [qwerty-learner](https://github.com/RealKai42/qwerty-learner) | 0.0.2 固定词书的词头、顺序，以及逐书补充译文和原始英美音标；不覆盖主词义 |
-| [DictionaryByGPT4](https://github.com/Ceelog/DictionaryByGPT4) | 0.0.2 独立的 AI 学习文章候选；标记待复核，不作为基础释义 |
-| [CMUdict](https://github.com/cmusphinx/cmudict) · [Open English WordNet](https://github.com/globalwordnet/english-wordnet) | 美式音素与独立概念网络 |
-| [Wikimedia Commons](https://commons.wikimedia.org/) · [eSpeak NG](https://github.com/espeak-ng/espeak-ng) · [Opus](https://opus-codec.org/) | 有署名的真人录音、合成发音与音频编码 |
+| 项目                                                                                                                                        | 对词遇的贡献                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [open-dictionary](https://github.com/ahpxex/open-dictionary) 与 English Wiktionary 贡献者                                                   | 主词卡、例句、词义与同版审计信息                                         |
+| [Wiktextract / Kaikki](https://kaikki.org/dictionary/)                                                                                      | 主词库缺少的高频功能词义项                                               |
+| [ECDICT](https://github.com/skywind3000/ECDICT)                                                                                             | 中文回退、缺词、考试标签与历史词频                                       |
+| [qwerty-learner](https://github.com/RealKai42/qwerty-learner)                                                                               | 0.0.2 固定词书的词头、顺序，以及逐书补充译文和原始英美音标；不覆盖主词义 |
+| [DictionaryByGPT4](https://github.com/Ceelog/DictionaryByGPT4)                                                                              | 0.0.2 独立的 AI 学习文章候选；标记待复核，不作为基础释义                 |
+| [CMUdict](https://github.com/cmusphinx/cmudict) · [Open English WordNet](https://github.com/globalwordnet/english-wordnet)                  | 美式音素与独立概念网络                                                   |
+| [Wikimedia Commons](https://commons.wikimedia.org/) · [eSpeak NG](https://github.com/espeak-ng/espeak-ng) · [Opus](https://opus-codec.org/) | 有署名的真人录音、合成发音与音频编码                                     |
 
 感谢这些项目、词典编纂者、录音作者和维护者。具体版本、逐层许可、真人录音署名及权利处理方式见 [DATA-LICENSE.md](DATA-LICENSE.md) 和随包 `notice-*` 文件。仓库代码使用 [AGPL-3.0-only](LICENSE)；不同数据和音频保留各自的来源与许可。若发现内容侵权或需要修订，请联系作者并说明具体词条或文件，维护者核查后移除或替换。
 

@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "renderer": "mermaid@11.17.2",
+  "style": "leximeet-blue-round-v1",
+  "tokens": {
+    "light": {
+      "node": "#E4F2FF",
+      "text": "#0059B3",
+      "border": "#D1DCE8",
+      "line": "#8B99A8",
+      "label": "#F5FAFF",
+      "surface": "#FFFFFF",
+      "cluster": "#F8FBFE"
+    },
+    "dark": {
+      "node": "#203A53",
+      "text": "#C2E2FF",
+      "border": "#49637B",
+      "line": "#A0AFBF",
+      "label": "#24394B",
+      "surface": "#1B1B1F",
+      "cluster": "#20272F"
+    }
+  },
+  "diagrams": [
+    {
+      "source": "docs/diagrams/figure-0798a05935-01.mmd",
+      "sourceSha256": "efab5fda39725f15c91c72112568be13d97fc4d985632a9431db68460bc008d4",
+      "outputs": {
+        "light": {
+          "path": "docs/diagrams/rendered/figure-0798a05935-01.light.svg",
+          "sha256": "0cced445027aaa1de551f586ef41c8b961b03fc82d3ada04e1041adbfe80862d"
+        },
+        "dark": {
+          "path": "docs/diagrams/rendered/figure-0798a05935-01.dark.svg",
+          "sha256": "e4021845300717375b8b2bf4b5a2909de5c443344ab46554464994c8d0362602"
+        }
+      }
+    },
+    {
+      "source": "docs/diagrams/figure-3c8909d50f-01.mmd",
+      "sourceSha256": "9a2e9caf7e400de241dc4637f664cf34609c3ff555f0a97b266303068bd06f34",
+      "outputs": {
+        "light": {
+          "path": "docs/diagrams/rendered/figure-3c8909d50f-01.light.svg",
+          "sha256": "a404970fea74d7c805180a919e02f4ba7e727f8072c705ea6fc9583af025be5a"
+        },
+        "dark": {
+          "path": "docs/diagrams/rendered/figure-3c8909d50f-01.dark.svg",
+          "sha256": "efb2ec3f52869502fd0a6bb76b5df50adf247c6ae84356a212798b2232baeaf9"
+        }
+      }
+    },
+    {
+      "source": "docs/diagrams/figure-ca0f46d9ea-01.mmd",
+      "sourceSha256": "dc9d782fbd5431de42b6a514ffa3b2d285dd4dd441e235c0826eeb38a474376b",
+      "outputs": {
+        "light": {
+          "path": "docs/diagrams/rendered/figure-ca0f46d9ea-01.light.svg",
+          "sha256": "a60b135791e65fd1c0290c6a79d14c5eb6541cf6ba3fac20d9514adb91f0de91"
+        },
+        "dark": {
+          "path": "docs/diagrams/rendered/figure-ca0f46d9ea-01.dark.svg",
+          "sha256": "6bc64691c2714507ed6209fb0a1b0f950de95907c23d6d7305031a852ff8e707"
+        }
+      }
+    },
+    {
+      "source": "docs/diagrams/figure-ebcda36963-01.mmd",
+      "sourceSha256": "4def1096d2c1443a1e29f7ade4bab3df6976367bdaf70d91347da19964028561",
+      "outputs": {
+        "light": {
+          "path": "docs/diagrams/rendered/figure-ebcda36963-01.light.svg",
+          "sha256": "b0ffa45d5d80aadc780bd0829b3c0ba1d940bf69e5fb826a0623a4ff328e96ea"
+        },
+        "dark": {
+          "path": "docs/diagrams/rendered/figure-ebcda36963-01.dark.svg",
+          "sha256": "a87b442227f3375adf6547233065c40a9c22403b9385abc6b1d0c4bb9d8ea3d1"
+        }
+      }
+    },
+    {
+      "source": "docs/diagrams/figure-ff21b6b9a3-01.mmd",
+      "sourceSha256": "da1d6321992776fa37b7cf3d3b1c85cadecca6eb0df87b6af466391d276c15d0",
+      "outputs": {
+        "light": {
+          "path": "docs/diagrams/rendered/figure-ff21b6b9a3-01.light.svg",
+          "sha256": "db82e1998456dd05677c3283bb5ce80f7fcf60b91344c68126274536dde17c92"
+        },
+        "dark": {
+          "path": "docs/diagrams/rendered/figure-ff21b6b9a3-01.dark.svg",
+          "sha256": "2da73a848c529242da2934bfef48d26e5a4705f2613a5ba887cfdea3d0ff2a7f"
+        }
+      }
+    },
+    {
+      "source": "docs/diagrams/figure-ff21b6b9a3-02.mmd",
+      "sourceSha256": "bac47e24293e6bb9bbadaef3093f923d9cc36c11708f8fc86f3c52ca1ca71479",
+      "outputs": {
+        "light": {
+          "path": "docs/diagrams/rendered/figure-ff21b6b9a3-02.light.svg",
+          "sha256": "133e2f91e52d0082c39fb1dda6bb3aa7c5d4808af3617eeece4253b5b8513246"
+        },
+        "dark": {
+          "path": "docs/diagrams/rendered/figure-ff21b6b9a3-02.dark.svg",
+          "sha256": "265a41861029833123d6d1202e08c952b60ca5b5feb2d37fff777bceff8cf6c0"
+        }
+      }
+    }
+  ]
+}

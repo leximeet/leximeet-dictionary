@@ -1,0 +1,19 @@
+erDiagram
+  ENTRY ||--o{ SENSE : "逐义解释"
+  ENTRY ||--o{ FORM : "词形候选"
+  ENTRY ||--o{ MEMBER : "参与目录"
+  CATALOG ||--o{ MEMBER : "有序成员"
+  ENTRY ||--o{ MNEMONIC : "来源明确的助记"
+  ENTRY ||--o| AUDIO_INDEX : "按 ID 定位录音"
+  ENTRY {
+    string entry_id PK
+    string headword
+    string lookup_key
+    string payload
+  }
+  MEMBER {
+    string catalog_id FK
+    string entry_id FK
+    int position
+    string sense_ids
+  }

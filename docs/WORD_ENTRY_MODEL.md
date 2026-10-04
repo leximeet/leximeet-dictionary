@@ -6,6 +6,17 @@
 
 ## 整体关系图
 
+<!-- leximeet-diagram: figure-ca0f46d9ea-01 -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/rendered/figure-ca0f46d9ea-01.dark.svg">
+  <img src="diagrams/rendered/figure-ca0f46d9ea-01.light.svg" alt="本节流程与关系图，明暗主题自适应">
+</picture>
+
+<details>
+<summary>查看和编辑 Mermaid 源码</summary>
+
+[图源文件](diagrams/figure-ca0f46d9ea-01.mmd)
+
 ```mermaid
 flowchart TD
     A["LexiMeet 词条 entry_id<br/>photosynthesis"] --> B["词头、概述、短助记"]
@@ -23,6 +34,9 @@ flowchart TD
     K --> N["专业目录：具体 sense_id"]
     K --> O["来源明确的短助记/AI 文章"]
 ```
+
+</details>
+<!-- /leximeet-diagram -->
 
 ## 0.0.1 原样词卡（逐字段中文注释）
 
@@ -50,7 +64,7 @@ flowchart TD
         // 该字段的来源标识，避免不同词典混淆。
         "source": "ecdict:bc015ed2",
         // 来源断言的状态，不等于人工核实。
-        "status": "source-asserted"
+        "status": "source-asserted",
       },
       {
         // 源标签或领域代码；必须结合外层对象判断它是考试、用法还是领域。
@@ -60,22 +74,22 @@ flowchart TD
         // 该字段的来源标识，避免不同词典混淆。
         "source": "ecdict:bc015ed2",
         // 来源断言的状态，不等于人工核实。
-        "status": "source-asserted"
-      }
+        "status": "source-asserted",
+      },
     ],
     // ECDICT 的历史频率名次；越小通常越靠前，不当作 CEFR 等级。
     "frequency_ranks": {
       // ECDICT 中 BNC 频率名次。
       "bnc": 17561,
       // ECDICT 中 frq 频率名次。
-      "frq": 17755
+      "frq": 17755,
     },
     // ECDICT 的旧式音标文本，不冒充 IPA。
     "legacy_phonetic": ".fәutәu'sinθәsis",
     // ECDICT 的其他原始字段；本词没有。
     "source_fields": {},
     // ECDICT 原始词条级中文回退文本；字符串里的转义换行按原始值保留。
-    "zh_fallback": "n. 光合作用\\n[化] 光合作用"
+    "zh_fallback": "n. 光合作用\\n[化] 光合作用",
   },
   // 词遇稳定词条 ID；关联音频、目录、助记的主键。
   "entry_id": "7fb01ea7-0fab-5cc5-8723-d902d6a16c99",
@@ -85,12 +99,10 @@ flowchart TD
       // 该字段的来源标识，避免不同词典混淆。
       "source": "open-dictionary:v2.0",
       // 词形或发音的来源标签。
-      "tags": [
-        "plural"
-      ],
+      "tags": ["plural"],
       // 词形文本、音标文本或例句英文，含义取决于外层对象。
-      "text": "photosyntheses"
-    }
+      "text": "photosyntheses",
+    },
   ],
   // 查询及展示的词头。
   "headword": "photosynthesis",
@@ -118,11 +130,9 @@ flowchart TD
       // 该字段的来源标识，避免不同词典混淆。
       "source": "open-dictionary:v2.0",
       // 词形或发音的来源标签。
-      "tags": [
-        "US"
-      ],
+      "tags": ["US"],
       // 词形文本、音标文本或例句英文，含义取决于外层对象。
-      "text": "/ˌfoʊ.toʊˈsɪn.θə.sɪs/"
+      "text": "/ˌfoʊ.toʊˈsɪn.θə.sɪs/",
     },
     {
       // 同一来源的词源组 ID；null 表示没有绑定。
@@ -136,11 +146,9 @@ flowchart TD
       // 该字段的来源标识，避免不同词典混淆。
       "source": "open-dictionary:v2.0",
       // 词形或发音的来源标签。
-      "tags": [
-        "UK"
-      ],
+      "tags": ["UK"],
       // 词形文本、音标文本或例句英文，含义取决于外层对象。
-      "text": "/ˌfəʊ.təʊˈsɪn.θə.sɪs/"
+      "text": "/ˌfəʊ.təʊˈsɪn.θə.sɪs/",
     },
     {
       // 同一来源的词源组 ID；null 表示没有绑定。
@@ -154,11 +162,9 @@ flowchart TD
       // 该字段的来源标识，避免不同词典混淆。
       "source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
       // 词形或发音的来源标签。
-      "tags": [
-        "UK"
-      ],
+      "tags": ["UK"],
       // 词形文本、音标文本或例句英文，含义取决于外层对象。
-      "text": "[ˌfəʊ.tʰəʊˈsɪn̪.θə.sɪs]"
+      "text": "[ˌfəʊ.tʰəʊˈsɪn̪.θə.sɪs]",
     },
     {
       // 同一来源的词源组 ID；null 表示没有绑定。
@@ -172,11 +178,9 @@ flowchart TD
       // 该字段的来源标识，避免不同词典混淆。
       "source": "open-dictionary:v2.0:audit:wiktionary:2025-10-23",
       // 词形或发音的来源标签。
-      "tags": [
-        "US"
-      ],
+      "tags": ["US"],
       // 词形文本、音标文本或例句英文，含义取决于外层对象。
-      "text": "[ˌfŏʊ.ɾoʊˈsɪn̪.θə.sɪs]"
+      "text": "[ˌfŏʊ.ɾoʊˈsɪn̪.θə.sɪs]",
     },
     {
       // 同一来源的词源组 ID；null 表示没有绑定。
@@ -192,8 +196,8 @@ flowchart TD
       // 词形或发音的来源标签。
       "tags": [],
       // 词形文本、音标文本或例句英文，含义取决于外层对象。
-      "text": "F OW2 T OW0 S IH1 N TH AH0 S IH0 S"
-    }
+      "text": "F OW2 T OW0 S IH1 N TH AH0 S IH0 S",
+    },
   ],
   // 本条 JSON 的结构版本，不等于词典数据发布版本。
   "schema_version": "leximeet.entry.v1",
@@ -216,7 +220,7 @@ flowchart TD
           // 词形文本、音标文本或例句英文，含义取决于外层对象。
           "text": "Plants use sunlight for photosynthesis.",
           // 例句中文翻译。
-          "translation": "植物利用阳光进行光合作用。"
+          "translation": "植物利用阳光进行光合作用。",
         },
         {
           // 该字段的来源标识，避免不同词典混淆。
@@ -224,8 +228,8 @@ flowchart TD
           // 词形文本、音标文本或例句英文，含义取决于外层对象。
           "text": "Photosynthesis converts light energy into chemical energy.",
           // 例句中文翻译。
-          "translation": "光合作用把光能转化为化学能。"
-        }
+          "translation": "光合作用把光能转化为化学能。",
+        },
       ],
       // 语法、语域、使用方式等义项标签。
       "labels": [
@@ -235,7 +239,7 @@ flowchart TD
           // 作用域：entry 是整词条；sense 是某个具体意思。
           "scope": "sense",
           // 该字段的来源标识，避免不同词典混淆。
-          "source": "open-dictionary:v2.0"
+          "source": "open-dictionary:v2.0",
         },
         {
           // 源标签或领域代码；必须结合外层对象判断它是考试、用法还是领域。
@@ -243,8 +247,8 @@ flowchart TD
           // 作用域：entry 是整词条；sense 是某个具体意思。
           "scope": "sense",
           // 该字段的来源标识，避免不同词典混淆。
-          "source": "open-dictionary:v2.0"
-        }
+          "source": "open-dictionary:v2.0",
+        },
       ],
       // 学习者向的中文长解释。
       "learner_explanation_zh": "植物和其他能利用光能的生物把光能转化为化学能的过程。可以把它想成植物用阳光给自己“充能”，并把能量存进有机物中。",
@@ -269,7 +273,7 @@ flowchart TD
         // 词遇稳定义项 ID；专业目录用它突出正确意思。
         "sense_id": "s1",
         // 该字段的来源标识，避免不同词典混淆。
-        "source": "open-dictionary:v2.0"
+        "source": "open-dictionary:v2.0",
       },
       // 这个义项的专业/主题领域代码。
       "topics": [
@@ -279,7 +283,7 @@ flowchart TD
           // 作用域：entry 是整词条；sense 是某个具体意思。
           "scope": "sense",
           // 该字段的来源标识，避免不同词典混淆。
-          "source": "open-dictionary:v2.0"
+          "source": "open-dictionary:v2.0",
         },
         {
           // 源标签或领域代码；必须结合外层对象判断它是考试、用法还是领域。
@@ -287,7 +291,7 @@ flowchart TD
           // 作用域：entry 是整词条；sense 是某个具体意思。
           "scope": "sense",
           // 该字段的来源标识，避免不同词典混淆。
-          "source": "open-dictionary:v2.0"
+          "source": "open-dictionary:v2.0",
         },
         {
           // 源标签或领域代码；必须结合外层对象判断它是考试、用法还是领域。
@@ -295,7 +299,7 @@ flowchart TD
           // 作用域：entry 是整词条；sense 是某个具体意思。
           "scope": "sense",
           // 该字段的来源标识，避免不同词典混淆。
-          "source": "open-dictionary:v2.0"
+          "source": "open-dictionary:v2.0",
         },
         {
           // 源标签或领域代码；必须结合外层对象判断它是考试、用法还是领域。
@@ -303,7 +307,7 @@ flowchart TD
           // 作用域：entry 是整词条；sense 是某个具体意思。
           "scope": "sense",
           // 该字段的来源标识，避免不同词典混淆。
-          "source": "open-dictionary:v2.0"
+          "source": "open-dictionary:v2.0",
         },
         {
           // 源标签或领域代码；必须结合外层对象判断它是考试、用法还是领域。
@@ -311,7 +315,7 @@ flowchart TD
           // 作用域：entry 是整词条；sense 是某个具体意思。
           "scope": "sense",
           // 该字段的来源标识，避免不同词典混淆。
-          "source": "open-dictionary:v2.0"
+          "source": "open-dictionary:v2.0",
         },
         {
           // 源标签或领域代码；必须结合外层对象判断它是考试、用法还是领域。
@@ -319,7 +323,7 @@ flowchart TD
           // 作用域：entry 是整词条；sense 是某个具体意思。
           "scope": "sense",
           // 该字段的来源标识，避免不同词典混淆。
-          "source": "open-dictionary:v2.0"
+          "source": "open-dictionary:v2.0",
         },
         {
           // 源标签或领域代码；必须结合外层对象判断它是考试、用法还是领域。
@@ -327,19 +331,19 @@ flowchart TD
           // 作用域：entry 是整词条；sense 是某个具体意思。
           "scope": "sense",
           // 该字段的来源标识，避免不同词典混淆。
-          "source": "open-dictionary:v2.0"
-        }
+          "source": "open-dictionary:v2.0",
+        },
       ],
       // 该义项的中文使用提醒。
-      "usage_note_zh": "常用“植物进行光合作用”“通过光合作用制造……”“光合作用需要……”。它通常指一个过程，作不可数名词使用，不要随意加复数词尾。说明具体机制时，常把光、水、二氧化碳、氧气或糖放在它前后作搭配。"
-    }
+      "usage_note_zh": "常用“植物进行光合作用”“通过光合作用制造……”“光合作用需要……”。它通常指一个过程，作不可数名词使用，不要随意加复数词尾。说明具体机制时，常把光、水、二氧化碳、氧气或糖放在它前后作搭配。",
+    },
   ],
   // 主词库的原始词条 ID；与词遇 entry_id 不同。
   "source_entry_id": "9df0e7f2-2ce3-57c8-b649-1374219fefa9",
   // 主词卡已有的学习提示列表。
   "study_notes_zh": [
-    "先记住“阳光驱动的能量储存”这一核心画面，再补充二氧化碳、水、糖和氧气等具体内容。不要把光合作用误解成植物的“呼吸”；呼吸作用是另一种能量过程。"
-  ]
+    "先记住“阳光驱动的能量储存”这一核心画面，再补充二氧化碳、水、糖和氧气等具体内容。不要把光合作用误解成植物的“呼吸”；呼吸作用是另一种能量过程。",
+  ],
 }
 ```
 
@@ -353,14 +357,14 @@ WordNet 也单独保存。本词按词头查询得到候选 synset 13558632-n，
 
 ## 与上游 JSON 的区别
 
-| 能力 | open-dictionary v2.0 | ECDICT CSV | LexiMeet 当前与 0.0.2 方向 |
-| --- | --- | --- | --- |
-| 词义 | 策展的逐义学习词卡 | 词条级中/英释义列 | 保留逐义词卡，ECDICT 明确标记为回退；不把整词翻译伪装成逐义翻译 |
-| 领域/用法 | 义项 topics、labels | tag 主要是考试分类 | 保存原作用域；0.0.2 从 sense_id 生成专业目录 |
-| 词书 | 无中国备考教材顺序 | exam tag 可派生考试集合 | 0.0.2 引入独立词书目录、成员顺序和来源 |
-| 助记 | memory_hook 与 study_notes | 无结构化助记 | 0.0.2 独立存短助记与长篇候选，标出复核状态 |
-| 发音 | IPA 和音频线索 | 旧式音标 | IPA、CMU ARPABET、离线音频索引分别保存 |
-| 交付 | 上游数据文件 | CSV | 0.0.1 可校验 core/full 资产；0.0.2 计划加入核心学习索引 |
+| 能力      | open-dictionary v2.0       | ECDICT CSV              | LexiMeet 当前与 0.0.2 方向                                      |
+| --------- | -------------------------- | ----------------------- | --------------------------------------------------------------- |
+| 词义      | 策展的逐义学习词卡         | 词条级中/英释义列       | 保留逐义词卡，ECDICT 明确标记为回退；不把整词翻译伪装成逐义翻译 |
+| 领域/用法 | 义项 topics、labels        | tag 主要是考试分类      | 保存原作用域；0.0.2 从 sense_id 生成专业目录                    |
+| 词书      | 无中国备考教材顺序         | exam tag 可派生考试集合 | 0.0.2 引入独立词书目录、成员顺序和来源                          |
+| 助记      | memory_hook 与 study_notes | 无结构化助记            | 0.0.2 独立存短助记与长篇候选，标出复核状态                      |
+| 发音      | IPA 和音频线索             | 旧式音标                | IPA、CMU ARPABET、离线音频索引分别保存                          |
+| 交付      | 上游数据文件               | CSV                     | 0.0.1 可校验 core/full 资产；0.0.2 计划加入核心学习索引         |
 
 ## 0.0.2 核心版 JSON：学习层与扩展位置
 
@@ -377,16 +381,16 @@ python3 -m leximeet_dictionary learning-export --core dist/v0.0.1/core.entries.j
 
 `learning.mnemonics[]` 保留来源、格式、内容和复核状态。`learning.audio.offline_index_entry_id` 指向现有独立离线音频索引。其余字段现为可扩展的空数组：
 
-| v2 字段 | 承载的能力 | 当前状态 |
-| --- | --- | --- |
-| `learning.lexical.synonyms[]` | 近义词，未来可关联具体义项 | 已预留 |
-| `learning.lexical.antonyms[]` | 反义词 | 已预留 |
-| `learning.lexical.related_words[]` | 同根词、派生词 | 已预留 |
-| `learning.lexical.phrases[]` | 短语与搭配及中文说明 | 已预留 |
-| `learning.practice.questions[]` | 选择题、选项、答案、解析、题型 | 已预留 |
-| `learning.practice.attested_examples[]` | 带来源信息的真实例句 | 已预留 |
-| `learning.illustrations[]` | 图片、替代文本、来源 | 已预留 |
-| `learning.source_signals[]` | 词书自有的评级/标记；不擅自解释为词频 | 已预留 |
-| `learning.audio.alternate_candidates[]` | 其他有来源的发音候选 | 已预留 |
+| v2 字段                                 | 承载的能力                            | 当前状态 |
+| --------------------------------------- | ------------------------------------- | -------- |
+| `learning.lexical.synonyms[]`           | 近义词，未来可关联具体义项            | 已预留   |
+| `learning.lexical.antonyms[]`           | 反义词                                | 已预留   |
+| `learning.lexical.related_words[]`      | 同根词、派生词                        | 已预留   |
+| `learning.lexical.phrases[]`            | 短语与搭配及中文说明                  | 已预留   |
+| `learning.practice.questions[]`         | 选择题、选项、答案、解析、题型        | 已预留   |
+| `learning.practice.attested_examples[]` | 带来源信息的真实例句                  | 已预留   |
+| `learning.illustrations[]`              | 图片、替代文本、来源                  | 已预留   |
+| `learning.source_signals[]`             | 词书自有的评级/标记；不擅自解释为词频 | 已预留   |
+| `learning.audio.alternate_candidates[]` | 其他有来源的发音候选                  | 已预留   |
 
 现有 `senses[]` 已覆盖逐义词性、中英释义、普通例句和用法标签；`pronunciations[]` 已覆盖音标；`forms[]` 已覆盖词形。上述学习字段的逐项填充顺延至 0.0.4：AI 生成练习标为模拟题，来源明确的题目或例句另存来源信息。版本安排见[开发路线](ROADMAP.md)。

@@ -1,0 +1,6 @@
+flowchart LR
+    L["lite 词卡"] --> C["core：lite + 核心差量"]
+    C --> F["full-text：core + 非核心分片"]
+    LA["lite 音频"] --> CA["core 音频：lite + 核心音频差量"]
+    L -. "可选" .-> LA
+    C -. "可选" .-> CA

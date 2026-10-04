@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "diagrams": [
+    {
+      "id": "figure-ff21b6b9a3-01",
+      "page": "docs/ARCHITECTURE.md",
+      "source": "docs/diagrams/figure-ff21b6b9a3-01.mmd",
+      "sourceSha256": "da1d6321992776fa37b7cf3d3b1c85cadecca6eb0df87b6af466391d276c15d0",
+      "origin": "docs/ARCHITECTURE.md",
+      "originDiagram": 1,
+      "originDiagramSha256": "df112ee014fd01af5c2279cd6b21531103e7d0887ba052f1685c5d7ca2f1fc26"
+    },
+    {
+      "id": "figure-ff21b6b9a3-02",
+      "page": "docs/ARCHITECTURE.md",
+      "source": "docs/diagrams/figure-ff21b6b9a3-02.mmd",
+      "sourceSha256": "bac47e24293e6bb9bbadaef3093f923d9cc36c11708f8fc86f3c52ca1ca71479",
+      "origin": "docs/ARCHITECTURE.md",
+      "originDiagram": 2,
+      "originDiagramSha256": "73daa08b1cc7fcafd87271fe6e6de1b1b86672566843b92db5aa02b83dd3ac6f"
+    },
+    {
+      "id": "figure-0798a05935-01",
+      "page": "docs/CLIENT_INTEGRATION.md",
+      "source": "docs/diagrams/figure-0798a05935-01.mmd",
+      "sourceSha256": "efab5fda39725f15c91c72112568be13d97fc4d985632a9431db68460bc008d4",
+      "origin": "docs/CLIENT_INTEGRATION.md",
+      "originDiagram": 1,
+      "originDiagramSha256": "feecf5ddff1523749d177aa2624e4e5b51fde4ca331304df344dddb3236f9538"
+    },
+    {
+      "id": "figure-ebcda36963-01",
+      "page": "docs/PACKAGES_0.0.3.md",
+      "source": "docs/diagrams/figure-ebcda36963-01.mmd",
+      "sourceSha256": "4def1096d2c1443a1e29f7ade4bab3df6976367bdaf70d91347da19964028561",
+      "origin": "docs/PACKAGES_0.0.3.md",
+      "originDiagram": 1,
+      "originDiagramSha256": "c244c418196ba995c2d1ea5b582788da0275080d0cf0e67b36125b88f16b5a8f"
+    },
+    {
+      "id": "figure-ca0f46d9ea-01",
+      "page": "docs/WORD_ENTRY_MODEL.md",
+      "source": "docs/diagrams/figure-ca0f46d9ea-01.mmd",
+      "sourceSha256": "dc9d782fbd5431de42b6a514ffa3b2d285dd4dd441e235c0826eeb38a474376b",
+      "origin": "docs/WORD_ENTRY_MODEL.md",
+      "originDiagram": 1,
+      "originDiagramSha256": "1a9d22e51553e01cfb9d59431419f080c42f977cbf2b689b1261cb55f9bffccd"
+    },
+    {
+      "id": "figure-3c8909d50f-01",
+      "page": "docs/图表规范.md",
+      "source": "docs/diagrams/figure-3c8909d50f-01.mmd",
+      "sourceSha256": "9a2e9caf7e400de241dc4637f664cf34609c3ff555f0a97b266303068bd06f34",
+      "origin": "docs/图表规范.md",
+      "originDiagram": 1,
+      "originDiagramSha256": "5395bb36732cf0294844d1e042ee348177d49d3ee5dce009318f71aa5a882a6b"
+    }
+  ]
+}
