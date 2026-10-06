@@ -4,4 +4,6 @@
 
 代码改动保持简单、附中文注释，并运行 `python3 -m unittest discover -s tests -v`。影响词包格式时同步更新 [客户端协议](docs/CLIENT_CONTRACT.md)、[构建说明](docs/BUILD.md)与 [CHANGELOG.md](CHANGELOG.md)。新数据源应先记录固定版本、文件哈希、许可与逐字段用途，再进入构建器。
 
-公开问题可使用 GitHub Issue；安全漏洞请按 [SECURITY.md](SECURITY.md) 私下报告。维护者会在核对证据后合并或修订贡献。
+公开问题和合并请求可提交到 [GitHub](https://github.com/leximeet/leximeet-dictionary) 或 [Gitee](https://gitee.com/leximeet/leximeet-dictionary)，两个平台平级。选择一个入口即可；如已在另一平台讨论，请贴出链接，避免重复处理。安全漏洞请按 [SECURITY.md](SECURITY.md) 私下报告。
+
+贡献以 `main` 为目标，提供复现和本地测试结果。维护者先整合来自两端的修改，再将同一提交同步到两个仓库；不能用一端旧历史覆盖另一端新贡献。现有 GitHub Actions 只报告 GitHub 上运行的检查，Gitee 的检查状态须单独确认。

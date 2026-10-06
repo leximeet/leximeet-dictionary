@@ -2,7 +2,7 @@
 
 ## 0.0.3：从已发布数据生成分层词包
 
-正式发版交给 GitHub Actions。推送到 main 或提交 PR 只运行轻量测试；推送 **v0.0.3 tag** 才自动生成并深检五种词包，验证真实 lite 安装，补齐草稿资产，核对 GitHub 大小和 SHA-256 后自动发布。手动 Run workflow 用于失败后重试，它始终读取固定 tag。工作流见 [packages-v0.0.3.yml](../.github/workflows/packages-v0.0.3.yml)。
+当前自动发版由 GitHub Actions 执行。推送到 main 或提交 PR 只运行轻量测试；推送 **v0.0.3 tag** 才自动生成并深检五种词包，验证真实 lite 安装，补齐草稿资产，核对 GitHub 大小和 SHA-256 后自动发布。手动 Run workflow 用于失败后重试，它始终读取固定 tag。工作流见 [packages-v0.0.3.yml](../.github/workflows/packages-v0.0.3.yml)。
 
 v0.0.3 的[发版流水线](https://github.com/leximeet/leximeet-dictionary/actions/runs/36660279575)已成功，[正式 Release](https://github.com/leximeet/leximeet-dictionary/releases/tag/v0.0.3)有 34 个文件，全部大小与 SHA-256 已核对。使用词包可直接下载 Release，不需要在本地全量重建。
 
@@ -27,6 +27,15 @@ python -m leximeet_dictionary package-verify dist/v0.0.3 --deep
 构建器检查 [package-sources.lock.json](../package-sources.lock.json) 的输入哈希和压缩实现，实际测量词卡、录音和索引大小；两个 lite 包必须各自严格低于 100 MB。深检逐层检查词卡、目录引用、去重、录音偏移及逐词哈希。本地安装和升级命令见[词包接入](PACKAGES_0.0.3.md)。
 
 v0.0.3 已发布，不要移动该 tag 或覆盖正式资产。后续版本在已验证的提交上创建新 tag，并配置对应的版本工作流；推送 main 本身不会发版。流水线中断后可重跑：草稿只补缺失或错误的资产；正式发布的资产不同则停止，不覆盖既有版本。
+
+## GitHub 与 Gitee 的交付一致性
+
+源码入口：[GitHub](https://github.com/leximeet/leximeet-dictionary) · [Gitee](https://gitee.com/leximeet/leximeet-dictionary)。两个平台平级；上面的 GitHub Actions 是当前已经配置的构建实现，不表示 Gitee 已有同样的流水线或发布附件。
+
+- 发布前核对两端用于构建的提交及标签目标一致。Dictionary 沿用自己的版本节奏，现有 `v0.0.1`、`v0.0.2`、`v0.0.3` 不因应用发布 `1.0.0` 而重命名。
+- 只构建一次经过验证的词包，向另一个平台提供同一份文件和 `release.json`；逐个核对文件名、字节数、SHA-256，不能各自重建后仍声称是同一发行物。
+- 新下载入口完成验证后再更新接入文档。现有固定 GitHub 下载地址和来源锁继续有效；尚未上传的 Gitee 附件不能作为可用下载地址。
+- 某个平台同步失败时记录缺失项并补齐，不移动已发布标签，不覆盖已发布文件。第三方上游来源仍使用各自原始地址与许可。
 
 ## 0.0.1：重建早期数据底座
 
