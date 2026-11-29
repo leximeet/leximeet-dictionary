@@ -1,5 +1,7 @@
 # 固定输入
 
+0.0.4 的来源锁记录官方 0.0.3 清单、109 条编辑读音及补充音素快照的 SHA-256。快照含 572,756 个缺少完整可解析词典读音的不同词头，记录英文音素和推读方式。构建时优先使用逐词编写的读音，其他词按来源转写为汉字。Lite 名单可通过原样继承的 `selection.json` 与 0.0.3 逐项核对。[来源锁](../pronunciation-sources.lock.json) · [编辑读音](../editorial/pronunciation-zh.jsonl)
+
 0.0.3 按 [package-sources.lock.json](../package-sources.lock.json) 锁定官方 0.0.2 Release 清单、官方 0.0.1 全量 JSONL、功能词和压缩实现。构建时核对输入文件的大小与 SHA-256，不重新访问浮动上游，也不重新合成核心录音。lite 名单由固定规则和完整下载预算产生；最终选词报告和逐文件摘要见新词包的 `selection.json`、`release.json`。构建与自动发布见[构建说明](BUILD.md)。
 
 ## 早期版本的数据底座

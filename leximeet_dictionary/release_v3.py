@@ -16,6 +16,9 @@ from pathlib import Path
 from .builder import canonical, file_hash, lookup_key
 from .compressed import COMPRESSION, check_compressor, json_lines, write_record, writer
 from .entry_v2 import SCHEMA as ENTRY_SCHEMA, compose_entry
+from .pronunciation_zh import (
+    HINT_COMPRESSION_LEVEL, HINT_COUNT, HINT_FIELD, HINT_VERSION, valid_hint,
+)
 from .release_v2 import verify_core_release
 
 SCHEMA = "leximeet.release.v3"
@@ -380,7 +383,8 @@ def build_layered_release(base: Path, full_entries: Path, source_lock: Path, out
 
 def validate_manifest(manifest: dict, manifest_bytes: int) -> None:
     """不依赖已下载数据的协议检查，客户端下载任何资产之前先执行。"""
-    if (manifest.get("schema_version") != SCHEMA or manifest.get("dictionary_version") != VERSION
+    has_hints = manifest.get("dictionary_version") == HINT_VERSION
+    if (manifest.get("schema_version") != SCHEMA or manifest.get("dictionary_version") not in (VERSION, HINT_VERSION)
             or manifest.get("entry_schema") != ENTRY_SCHEMA
             or manifest.get("manifest_bytes") != manifest_bytes
             or set(manifest.get("editions", {})) != set(EDITION_LAYERS)
@@ -389,7 +393,7 @@ def validate_manifest(manifest: dict, manifest_bytes: int) -> None:
             or not 0 < manifest.get("lite_cap_bytes", 0) <= LITE_CAP_BYTES
             or not 0 < manifest.get("shard_max_bytes", 0) <= SHARD_BYTES
             or manifest.get("compression") != COMPRESSION):
-        raise ValueError("0.0.3 清单结构、版本或大小无效")
+        raise ValueError("分层词包清单结构、版本或大小无效")
     assets = manifest["assets"]
     used = set(manifest["common_assets"] + manifest["audio_common_assets"])
     for name, meta in assets.items():
@@ -407,6 +411,10 @@ def validate_manifest(manifest: dict, manifest_bytes: int) -> None:
             if (not all(assets.get(key, {}).get("kind") == "entries" for key in layer["assets"])
                     or not 0 <= layer.get("mnemonic_covered_entry_count", -1) <= layer.get("entry_count", -1)):
                 raise ValueError("词卡层结构无效")
+            if has_hints:
+                if (type(layer.get(HINT_COUNT)) is not int or layer[HINT_COUNT] != layer["entry_count"]
+                        or layer.get("compression_level") != HINT_COMPRESSION_LEVEL):
+                    raise ValueError("汉字读音层覆盖数或压缩参数无效")
         elif layer.get("kind") == "audio":
             if (layer.get("index") not in layer["assets"]
                     or assets.get(layer["index"], {}).get("kind") != "audio-index"
@@ -437,6 +445,9 @@ def validate_manifest(manifest: dict, manifest_bytes: int) -> None:
             raise ValueError("组合资产或覆盖数无效")
         if audio_layers and edition["audio_covered_entry_count"] != edition["entry_count"]:
             raise ValueError("有声组合未逐词覆盖")
+        if has_hints and (type(edition.get(HINT_COUNT)) is not int or edition[HINT_COUNT] != sum(
+                manifest["layers"][layer][HINT_COUNT] for layer in entry_layers)):
+            raise ValueError("组合的汉字读音覆盖数无效")
         if name.startswith("lite-") and edition["download_bytes"] >= manifest["lite_cap_bytes"]:
             raise ValueError("lite 超过下载预算")
 
@@ -460,8 +471,8 @@ def verify_layered_release(root: Path, edition: str | None = None, deep: bool = 
     for name in required:
         meta = manifest["assets"][name]
         if file_hash(asset_path(root, name)) != (meta["bytes"], meta["sha256"]):
-            raise ValueError(f"0.0.3 资产损坏：{name}")
-    result = {"dictionary_version": VERSION, "deep": deep,
+            raise ValueError(f"分层词包资产损坏：{name}")
+    result = {"dictionary_version": manifest["dictionary_version"], "deep": deep,
               "editions": {key: manifest["editions"][key] for key in chosen}}
     if not deep:
         return result
@@ -478,6 +489,9 @@ def verify_layered_release(root: Path, edition: str | None = None, deep: bool = 
             for entry in json_lines(asset_path(root, name)):
                 eid = entry["entry_id"]
                 card = entry["learning"]
+                if (manifest["dictionary_version"] == HINT_VERSION
+                        and not valid_hint(card.get(HINT_FIELD), entry.get("pronunciations", []))):
+                    raise ValueError(f"词条缺少有效汉字读音：{entry['headword']}")
                 if (eid in all_ids or entry.get("schema_version") != ENTRY_SCHEMA
                         or card.get("schema_version") != "leximeet.learning-card.v1"
                         or card["audio"]["offline_index_entry_id"] != eid

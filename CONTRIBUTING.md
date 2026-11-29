@@ -7,3 +7,5 @@
 公开问题和合并请求可提交到 [GitHub](https://github.com/leximeet/leximeet-dictionary) 或 [Gitee](https://gitee.com/leximeet/leximeet-dictionary)，两个平台平级。选择一个入口即可；如已在另一平台讨论，请贴出链接，避免重复处理。安全漏洞请按 [SECURITY.md](SECURITY.md) 私下报告。
 
 贡献以 `main` 为目标，提供复现和本地测试结果。维护者先整合来自两端的修改，再将同一提交同步到两个仓库；不能用一端旧历史覆盖另一端新贡献。现有 GitHub Actions 只报告 GitHub 上运行的检查，Gitee 的检查状态须单独确认。
+
+反馈汉字近似读音时，请给出原提示、建议汉字、重读位置，以及所依据的英语读音。逐词校订保存在编辑表中，自动采用词卡音标时可用 `pronunciation_index` 定位原始读音。见[编辑表](editorial/pronunciation-zh.jsonl)和[字段示例](docs/PACKAGES_0.0.4.md)。

@@ -39,6 +39,18 @@
         "schema_version": {
           "const": "leximeet.learning-card.v1"
         },
+        "pronunciation_hint_zh": {
+          "type": "object",
+          "description": "0.0.4 起 Lite、Core 和 Full 的每张词卡都有普通话汉字近似读音。",
+          "required": ["text", "stress", "source"],
+          "properties": {
+            "text": {"type": "string", "pattern": "^[一-鿿]+(·[一-鿿]+)*$"},
+            "stress": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+            "source": {"enum": ["editorial", "dictionary-ipa", "cmudict", "ecdict", "espeak-ng", "spelling"]},
+            "pronunciation_index": {"type": "integer", "minimum": 0, "description": "对应 pronunciations 数组的下标。"},
+            "tip": {"type": "string", "minLength": 1}
+          }
+        },
         "collections": {
           "type": "array",
           "items": {

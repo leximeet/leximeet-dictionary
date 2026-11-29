@@ -24,11 +24,11 @@ def check_compressor() -> None:
 
 
 @contextmanager
-def writer(path: Path):
+def writer(path: Path, *, level: int = COMPRESSION["level"]):
     """单线程、固定窗口参数与校验和，排除时间戳和文件名等平台差异。"""
     check_compressor()
     with path.open("wb") as raw:
-        compressor = zstd.ZstdCompressor(level=COMPRESSION["level"], threads=0,
+        compressor = zstd.ZstdCompressor(level=level, threads=0,
                                          write_checksum=True, write_content_size=False)
         with compressor.stream_writer(raw, closefd=False) as target:
             yield target

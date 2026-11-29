@@ -35,7 +35,8 @@ def mismatches(expected: dict, remote: dict) -> list[str]:
 
 def publish(root: Path, repo: str, notes: Path) -> None:
     expected = expected_assets(root)
-    tag = "v0.0.3"
+    version = read_manifest(root)["dictionary_version"]
+    tag = f"v{version}"
 
     def gh(*args: str) -> str:
         return subprocess.check_output(["gh", *args, "--repo", repo], text=True)
@@ -50,7 +51,7 @@ def publish(root: Path, repo: str, notes: Path) -> None:
         if "release not found" not in probe.stderr.lower():
             raise RuntimeError(probe.stderr.strip())
         gh("release", "create", tag, "--draft", "--verify-tag", "--title",
-           "LexiMeet Dictionary 0.0.3", "--notes-file", str(notes))
+           f"LexiMeet Dictionary {version}", "--notes-file", str(notes))
     remote = view()
     for name in mismatches(expected, remote):
         # 仅草稿允许补齐/替换；每片独立上传，中断后重跑可复用已正确上传的片。

@@ -23,9 +23,13 @@ def parser() -> argparse.ArgumentParser:
     build_cmd.add_argument("--lock", type=Path, default=Path("sources.lock.json"))
     build_cmd.add_argument("--out", type=Path, required=True)
     lookup_cmd = commands.add_parser("lookup", help="本地只读查询")
-    lookup_cmd.add_argument("--db", type=Path, required=True)
+    lookup_location = lookup_cmd.add_mutually_exclusive_group(required=True)
+    lookup_location.add_argument("--db", type=Path, help="本地查询数据库")
+    lookup_location.add_argument("--installed", type=Path, help="参考安装器的安装目录")
     lookup_cmd.add_argument("word")
-    lookup_cmd.add_argument("--wordnet", action="store_true", help="同时展示未对齐的 WordNet 候选概念")
+    lookup_view = lookup_cmd.add_mutually_exclusive_group()
+    lookup_view.add_argument("--wordnet", action="store_true", help="同时展示未对齐的 WordNet 候选概念")
+    lookup_view.add_argument("--pronunciation-zh", action="store_true", help="用汉字显示近似读音、重音和跟读提示")
     verify_cmd = commands.add_parser("verify", help="核对所有产物的哈希和 SQLite 完整性")
     verify_cmd.add_argument("directory", type=Path)
     verify_cmd.add_argument("--deep", action="store_true", help="逐行比对 SQLite、JSONL、核心包及引用关系")
@@ -118,15 +122,15 @@ def parser() -> argparse.ArgumentParser:
     core_release_verify = commands.add_parser("core-release-verify", help="核验 0.0.2 核心词包")
     core_release_verify.add_argument("directory", type=Path)
     core_release_verify.add_argument("--deep", action="store_true")
-    package_build = commands.add_parser("package-build", help="构建 0.0.3 的五种分层词包")
-    package_build.add_argument("--base", type=Path, required=True, help="官方 0.0.2 核心资产目录")
-    package_build.add_argument("--full", type=Path, required=True, help="官方 0.0.1 full.entries.jsonl.gz")
-    package_build.add_argument("--lock", type=Path, default=Path("package-sources.lock.json"))
-    package_build.add_argument("--function-words", type=Path, default=Path("sources/function-words.jsonl"))
-    package_build.add_argument("--lite-mb", type=int, default=100, help="十进制 MB，最多 100")
-    package_build.add_argument("--shard-mib", type=int, default=256)
+    package_build = commands.add_parser("package-build", help="从 0.0.3 构建带汉字近似读音的 0.0.4")
+    package_build.add_argument("--base", type=Path, required=True, help="官方 0.0.3 目录，重建旧版时使用 0.0.2")
+    package_build.add_argument("--full", type=Path, help="重建 0.0.3 时传入官方 0.0.1 full.entries.jsonl.gz")
+    package_build.add_argument("--lock", type=Path, help="目标版本的来源锁")
+    package_build.add_argument("--function-words", type=Path, help="0.0.3 选词使用的功能词表")
+    package_build.add_argument("--lite-mb", type=int, help="0.0.3 选词预算，最多 100 MB")
+    package_build.add_argument("--shard-mib", type=int, help="0.0.3 的分片上限")
     package_build.add_argument("--out", type=Path, required=True)
-    package_verify = commands.add_parser("package-verify", help="校验全部或单个 0.0.3 组合")
+    package_verify = commands.add_parser("package-verify", help="校验全部或单个分层词包组合")
     package_verify.add_argument("directory", type=Path)
     package_verify.add_argument("--edition", choices=("lite-text", "lite-audio", "core-text",
                                                      "core-audio", "full-text"))
@@ -143,7 +147,7 @@ def parser() -> argparse.ArgumentParser:
     location = package_install.add_mutually_exclusive_group(required=True)
     location.add_argument("--source", type=Path, help="本地资产目录")
     location.add_argument("--url", help="固定版本的 Release 下载地址")
-    package_audio = commands.add_parser("package-audio", help="从已安装的 0.0.3 有声词包提取录音")
+    package_audio = commands.add_parser("package-audio", help="从已安装的有声词包提取录音")
     package_audio.add_argument("directory", type=Path, help="包含 dictionary.sqlite 的词包目录")
     package_audio.add_argument("--entry-id", required=True)
     package_audio.add_argument("--out", type=Path, required=True)
@@ -194,10 +198,18 @@ def main() -> None:
         from .release_v2 import verify_core_release
         result = verify_core_release(args.directory, args.deep)
     elif args.command == "package-build":
-        from .release_v3 import build_layered_release
-        manifest = build_layered_release(
-            args.base, args.full, args.lock, args.out, args.function_words,
-            args.lite_mb * 1_000_000, args.shard_mib * 1024 * 1024)
+        if args.full is None:
+            from .release_v4 import SOURCE_LOCK, build_pronunciation_release
+            if any(x is not None for x in (args.lite_mb, args.shard_mib, args.function_words)):
+                raise ValueError("0.0.4 继承原词表和分片，选词选项仅用于 --full 重建 0.0.3")
+            manifest = build_pronunciation_release(args.base, args.out, args.lock or SOURCE_LOCK)
+        else:
+            from .release_v3 import LITE_CAP_BYTES, SHARD_BYTES, build_layered_release
+            manifest = build_layered_release(
+                args.base, args.full, args.lock or Path("package-sources.lock.json"), args.out,
+                args.function_words or Path("sources/function-words.jsonl"),
+                LITE_CAP_BYTES if args.lite_mb is None else args.lite_mb * 1_000_000,
+                SHARD_BYTES if args.shard_mib is None else args.shard_mib * 1024 * 1024)
         result = {"schema_version": manifest["schema_version"],
                   "manifest": str(args.out / "release.json"), "editions": manifest["editions"]}
     elif args.command == "package-verify":
@@ -214,9 +226,20 @@ def main() -> None:
         from .install import extract_installed_audio
         result = extract_installed_audio(args.directory, args.entry_id, args.out)
     elif args.command == "lookup":
-        result = {"entries": lookup(args.db, args.word)}
+        db_path = args.db
+        if args.installed:
+            from .install import installed_database
+            db_path = installed_database(args.installed)
+        result = {"entries": lookup(db_path, args.word)}
+        if args.pronunciation_zh:
+            from .pronunciation_zh import reading_text
+            for entry in result["entries"]:
+                print(reading_text(entry))
+            if not result["entries"]:
+                print(f"未查到「{args.word}」。")
+            return
         if args.wordnet:
-            result["wordnet_candidates"] = wordnet_candidates(args.db, args.word)
+            result["wordnet_candidates"] = wordnet_candidates(db_path, args.word)
     elif args.command == "verify":
         result = verify_package(args.directory)
         if args.deep:

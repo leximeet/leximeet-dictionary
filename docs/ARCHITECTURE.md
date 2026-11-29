@@ -1,6 +1,6 @@
 # 词包架构与代码阅读
 
-本页说明当前 **0.0.3 分层交付**的实现。词条结构版本是 `leximeet.entry.v2`，清单结构版本是 `leximeet.release.v3`；两者都不等于应用版本。早期完整词卡样例保留在[词条模型](WORD_ENTRY_MODEL.md)，五种可安装组合见[接入文档](PACKAGES_0.0.3.md)。
+0.0.4 延续 0.0.3 的五种分层组合，在 Lite、Core 差量与 Full 差量的每张词卡上增加汉字近似读音。词条结构沿用 `leximeet.entry.v2`，清单沿用 `leximeet.release.v3`。汉字读音的字段契约见[0.0.4 接入说明](PACKAGES_0.0.4.md)，早期完整样本见[词条模型](WORD_ENTRY_MODEL.md)。
 
 ## 从来源到客户端
 
@@ -44,6 +44,7 @@ flowchart TD
 | [learning.py](../leximeet_dictionary/learning.py)     | 词书、专业目录、助记 → 目录与成员关系             | `build_learning`，整词成员与具体义项成员分开                        |
 | [entry_v2.py](../leximeet_dictionary/entry_v2.py)     | 基础词卡 + 同 ID 学习层 → 完整 v2 词卡            | `compose_entry`，保留已有字段；未完成能力使用空数组                 |
 | [release_v3.py](../leximeet_dictionary/release_v3.py) | 固定旧版输入 → 五种组合、共享资产及清单           | `build_layered_release`、`validate_manifest`、深检                  |
+| [release_v4.py](../leximeet_dictionary/release_v4.py) | 原词包、编辑读音与文本音素 → 全量带汉字读音的词卡 | `build_pronunciation_release`、逐词覆盖校验和旧资产复用 |
 | [install.py](../leximeet_dictionary/install.py)       | 清单 + 哈希缓存 → 本地索引和安装回执              | `plan_upgrade`、`download_assets`、`build_index`、`install_package` |
 | [compressed.py](../leximeet_dictionary/compressed.py) | 压缩 JSONL → 流式记录                             | 消费端不必把整个词包读入内存                                        |
 | [CLI 入口](../leximeet_dictionary/__main__.py)        | CLI 参数 → 对应构建、验证、安装函数               | 命令入口；正式参数以此处和 `--help` 为准                            |
@@ -98,7 +99,7 @@ erDiagram
 
 lite 包保留 23 个学习目录的完整成员和固定功能词，再按历史频率补入其他核心词；lite 入选词的词卡不会删掉义项或已有助记。core 在 lite 之上增加核心词卡差量；full-text 再增加非核心分片。音频是另一条可选分层链。
 
-资产相同就共享**同一文件哈希**，组合是资产清单，不是五份互相重复的数据库。当前数据数量、压缩预算和精确大小见[五种组合](PACKAGES_0.0.3.md)。这些数字属于该发布，不应在后续版本中硬编码成校验常量。
+五种组合共享内容和哈希相同的分片。各组合的词条数、下载预算和大小由对应版本的 `release.json` 给出。[0.0.4 覆盖与接入](PACKAGES_0.0.4.md) · [分层协议](PACKAGES_0.0.3.md)
 
 公共词卡中的空 `practice.questions`、`illustrations`、`lexical.synonyms` 等数组表示资源层尚未提供对应内容；不表示应用练习中心不能按真实释义生成题目。Dictionary 不保存用户的练习判分、FSRS 卡片、熟练度或提醒队列。
 
@@ -117,4 +118,4 @@ lite 包保留 23 个学习目录的完整成员和固定功能词，再按历�
 - 改安装：验证损坏缓存重下、失败指针不变、外键和音频偏移正确。
 - 改许可：源码许可与数据、录音来源许可分开，不能改写已有来源权利声明。
 
-轻量测试使用临时小样本，不证明全量重建或远端发布完成。完整输入锁、构建命令、发布范围分别见[SOURCE_LOCK](SOURCE_LOCK.md)、[BUILD](BUILD.md)、[发布记录](RELEASE_NOTES_0.0.3.md)。
+日常测试使用临时小样本。标签发布还会重建真实词包、审计每个原词条、验证安装和远端附件。完整输入、构建命令和发布范围见[来源锁](SOURCE_LOCK.md)、[构建说明](BUILD.md)和[0.0.4 发布记录](RELEASE_NOTES_0.0.4.md)。

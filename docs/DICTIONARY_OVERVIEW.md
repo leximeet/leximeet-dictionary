@@ -1,6 +1,6 @@
 # 数据来源与版本总览
 
-最新交付为 [0.0.3 Release](https://github.com/leximeet/leximeet-dictionary/releases/tag/v0.0.3)：五种组合按词卡和音频分层下载，安装时建立索引。下载大小与接入方式见[词包说明](PACKAGES_0.0.3.md)。以下区分数据底座、学习层与旧版资产。
+0.0.4 在全部 811,092 张词卡上增加汉字近似读音，含 Core 的 117,902 条和 Lite 的 26,417 条。词卡提供分节、主重音和来源，词表和分层沿用 0.0.3。详见[0.0.4 汉字读音](PACKAGES_0.0.4.md)和[公开词包](https://github.com/leximeet/leximeet-dictionary/releases/tag/v0.0.4)。
 
 ## 0.0.1 数据底座
 

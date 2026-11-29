@@ -6,6 +6,8 @@
 
 ## 整体关系图
 
+从 0.0.4 起，Lite、Core、Full 的每张词卡均有 `learning.pronunciation_hint_zh`。例如 trajectory 的 `text` 是「吹·杰克·特·瑞」，`stress` 为 `[2]`。客户端可把第二节「杰克」加粗。兼容 0.0.3 及更早词包时，按可选字段读取。完整示例与来源枚举见[汉字读音接入说明](PACKAGES_0.0.4.md)。
+
 <!-- leximeet-diagram: figure-ca0f46d9ea-01 -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/rendered/figure-ca0f46d9ea-01.dark.svg">
@@ -393,4 +395,4 @@ python3 -m leximeet_dictionary learning-export --core dist/v0.0.1/core.entries.j
 | `learning.source_signals[]`             | 词书自有的评级/标记；不擅自解释为词频 | 已预留   |
 | `learning.audio.alternate_candidates[]` | 其他有来源的发音候选                  | 已预留   |
 
-现有 `senses[]` 已覆盖逐义词性、中英释义、普通例句和用法标签；`pronunciations[]` 已覆盖音标；`forms[]` 已覆盖词形。上述学习字段的逐项填充顺延至 0.0.4：AI 生成练习标为模拟题，来源明确的题目或例句另存来源信息。版本安排见[开发路线](ROADMAP.md)。
+现有 `senses[]` 提供逐义词性、中英释义、普通例句和用法标签，`pronunciations[]` 保存音标，`forms[]` 保存词形。0.0.4 已填充汉字近似读音。其他学习内容按来源逐步补充，AI 生成练习标为模拟题，来源明确的题目或例句另存来源信息。版本安排见[开发路线](ROADMAP.md)。

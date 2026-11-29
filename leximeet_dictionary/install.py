@@ -17,11 +17,20 @@ from pathlib import Path
 from .builder import canonical, file_hash, lookup_key
 from .compressed import json_lines
 from .learning import _create as create_learning_tables
-from .release_v3 import VERSION, asset_path, read_manifest, verify_layered_release
+from .release_v3 import asset_path, read_manifest, verify_layered_release
 
 
 def _blob_path(cache: Path, meta: dict) -> Path:
     return asset_path(cache, meta["sha256"])
+
+
+def installed_database(installation: Path) -> Path:
+    """读取原子切换后的当前版本，让查词命令可以一直使用同一个安装目录。"""
+    relative = Path(json.loads((installation / "current.json").read_bytes())["package"])
+    if len(relative.parts) != 2 or relative.parts[0] != "packages":
+        raise ValueError("当前词包路径无效")
+    package = asset_path(installation / "packages", relative.name)
+    return asset_path(package, "dictionary.sqlite")
 
 
 def plan_upgrade(manifest_root: Path, cache: Path, edition: str) -> dict:
@@ -110,7 +119,7 @@ def build_index(package: Path, edition: str) -> dict:
             tuple(item[key] for key in ("catalog_id", "title_zh", "category", "source", "method"))
             for item in catalogs])
         db.executemany("INSERT INTO metadata VALUES (?,?)", [
-            ("schema_version", "leximeet.learning.v2"), ("dictionary_version", VERSION),
+            ("schema_version", "leximeet.learning.v2"), ("dictionary_version", manifest["dictionary_version"]),
             ("edition", edition), ("release_manifest_sha256", file_hash(package / "release.json")[1])])
         for layer in selected["entry_layers"]:
             for name in manifest["layers"][layer]["assets"]:
@@ -169,7 +178,7 @@ def install_package(manifest_root: Path, cache: Path, installation: Path, editio
         receipt = {**indexed, "edition": edition,
                    "manifest_sha256": file_hash(stage / "release.json")[1]}
         (stage / "receipt.json").write_text(canonical(receipt) + "\n", encoding="utf-8")
-        name = f"{VERSION}-{edition}-{receipt['manifest_sha256'][:12]}-{secrets.token_hex(4)}"
+        name = f"{manifest['dictionary_version']}-{edition}-{receipt['manifest_sha256'][:12]}-{secrets.token_hex(4)}"
         destination = versions / name
         os.replace(stage, destination)
     # 旧版本目录仍然保留。即使索引生成、下载或验证失败，当前指针也不会改变。

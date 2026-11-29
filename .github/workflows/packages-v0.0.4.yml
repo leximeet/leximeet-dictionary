@@ -1,0 +1,59 @@
+name: Release 0.0.4 dictionary
+
+on:
+  push:
+    tags: ['v0.0.4']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dictionary-v0.0.4-release
+  cancel-in-progress: false
+
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/v0.0.4
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 运行词卡和安装回归测试
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests -v
+      - name: 获取固定的原版词包
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v0.0.3 --repo leximeet/leximeet-dictionary --dir build/v0.0.3 --pattern '*'
+      - name: 构建、逐词深检并验证离线文字查词
+        run: |
+          python -m leximeet_dictionary package-build --base build/v0.0.3 --out dist/v0.0.4
+          python -m leximeet_dictionary package-verify dist/v0.0.4 --deep
+          python -m scripts.audit_pronunciation --base build/v0.0.3 --release dist/v0.0.4
+          python -m leximeet_dictionary package-install dist/v0.0.4 --edition full-text \
+            --source dist/v0.0.4 --cache build/cache --out build/installed > build/full-install.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from leximeet_dictionary.builder import lookup
+          db = Path(json.loads(Path("build/full-install.json").read_bytes())["package_path"]) / "dictionary.sqlite"
+          hint = lookup(db, "trajectory")[0]["learning"]["pronunciation_hint_zh"]
+          assert (hint["text"], hint["stress"]) == ("吹·杰克·特·瑞", [2])
+          phrase = lookup(db, "boarding pass")[0]["learning"]["pronunciation_hint_zh"]
+          assert phrase["text"] == "博尔·丁·帕斯"
+          phrase = lookup(db, "parking lot")[0]["learning"]["pronunciation_hint_zh"]
+          assert phrase["text"].split("·")[-1] == "拉特"
+          PY
+      - name: 发布固定标签对应的词包
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m scripts.publish_v3 --root dist/v0.0.4 \
+            --repo "$GITHUB_REPOSITORY" --notes docs/RELEASE_NOTES_0.0.4.md

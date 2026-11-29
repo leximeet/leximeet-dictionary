@@ -1,5 +1,27 @@
 # 构建、校验与发布
 
+## 0.0.4 汉字近似读音
+
+在仓库根目录运行以下命令。Python 3.11+ 的虚拟环境可直接在 fish、zsh 和 bash 中调用。
+
+```sh
+python3 -m venv build/venv-v004
+build/venv-v004/bin/python -m pip install -r requirements.txt
+gh release download v0.0.3 --repo leximeet/leximeet-dictionary --dir downloads/v0.0.3 --pattern '*' --skip-existing
+build/venv-v004/bin/python -m leximeet_dictionary package-build --base downloads/v0.0.3 --out dist/v0.0.4
+build/venv-v004/bin/python -m leximeet_dictionary package-verify dist/v0.0.4 --deep
+build/venv-v004/bin/python -m scripts.audit_pronunciation --base downloads/v0.0.3 --release dist/v0.0.4
+build/venv-v004/bin/python -m unittest discover -s tests -v
+```
+
+构建器校验原版清单、每个输入分片、编辑读音与补充文本音素。Lite、Core 差量和 Full 差量的词卡按 Zstandard 16 级压缩。覆盖审计逐词与 0.0.3 对比原字段及 ID，并用同一份词表统计两榜高频词。在 GitHub 推送 `v0.0.4` 标签会触发构建、五种组合深检、覆盖审计和 Full 文字版离线安装查词。工作流核对所有附件的大小及 SHA-256 后公开发布。见[来源锁](../pronunciation-sources.lock.json)、[发布工作流](../.github/workflows/packages-v0.0.4.yml)和[本地查词](PACKAGES_0.0.4.md)。
+
+仅在维护补充音素时需要 eSpeak NG 1.52.0 及 `en-us` 语言数据。可以将重建快照写入单独路径，再与仓库中的来源锁比较。此命令调用文字转音素接口。
+
+```sh
+build/venv-v004/bin/python -m scripts.prepare_pronunciation_phones --base downloads/v0.0.3 --out build/pronunciation-phones.jsonl.gz
+```
+
 ## 0.0.3：从已发布数据生成分层词包
 
 当前自动发版由 GitHub Actions 执行。推送到 main 或提交 PR 只运行轻量测试；推送 **v0.0.3 tag** 才自动生成并深检五种词包，验证真实 lite 安装，补齐草稿资产，核对 GitHub 大小和 SHA-256 后自动发布。手动 Run workflow 用于失败后重试，它始终读取固定 tag。工作流见 [packages-v0.0.3.yml](../.github/workflows/packages-v0.0.3.yml)。
