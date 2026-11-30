@@ -9,3 +9,5 @@
 贡献以 `main` 为目标，提供复现和本地测试结果。维护者先整合来自两端的修改，再将同一提交同步到两个仓库；不能用一端旧历史覆盖另一端新贡献。现有 GitHub Actions 只报告 GitHub 上运行的检查，Gitee 的检查状态须单独确认。
 
 反馈汉字近似读音时，请给出原提示、建议汉字、重读位置，以及所依据的英语读音。逐词校订保存在编辑表中，自动采用词卡音标时可用 `pronunciation_index` 定位原始读音。见[编辑表](editorial/pronunciation-zh.jsonl)和[字段示例](docs/PACKAGES_0.0.4.md)。
+
+反馈练习题时，请附词包版本、词头和 `question_id`。如果有多个选项都能成立，请说明各自适用的语境。修改编辑语境题后，同步来源锁中的文件哈希，可运行 `scripts.audit_practice` 与上一版对照核验。[编辑题源](editorial/practice-cloze.jsonl) · [字段与样题](docs/PACKAGES_0.0.5.md)

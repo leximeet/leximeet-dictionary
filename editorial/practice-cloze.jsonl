@@ -1,0 +1,100 @@
+{"headword":"a","sentence":"We need a uniform for each player on the team.","distractors":["an","some","any"],"explanation_zh":"这里说的是每人一套队服。uniform 开头读辅音 /j/，单数可数名词前用 a。"}
+{"headword":"aboard","sentence":"All passengers must be aboard the ferry before it leaves the dock.","distractors":["abroad","ashore","away"],"explanation_zh":"渡船离开码头前，乘客必须已经在船上。aboard 表示在船、火车或飞机上，ashore 表示在岸上。"}
+{"headword":"abroad","sentence":"She left her home country to study abroad for a year.","distractors":["aboard","ashore","upstairs"],"explanation_zh":"离开自己的国家到国外学习，常用 study abroad。abroad 表示在国外。"}
+{"headword":"accept","sentence":"Please accept this small gift as a thank-you for your help.","distractors":["except","expect","export"],"explanation_zh":"对方送来礼物，用 accept 表示接受。except 表示除外，expect 表示预期。"}
+{"headword":"across","sentence":"They swam across the river from one bank to the opposite bank.","distractors":["along","beside","toward"],"explanation_zh":"从一岸游到对岸是横穿河面，用 across。along 表示沿着河流的方向。"}
+{"headword":"advice","sentence":"My coach gave me a useful piece of advice before the race.","distractors":["advise","suggest","recommend"],"explanation_zh":"a piece of 后接名词。advice 是不可数名词，表示一条建议时用 a piece of advice。"}
+{"headword":"advise","sentence":"Doctors advise patients to drink enough water during recovery.","distractors":["advice","device","affair"],"explanation_zh":"advise somebody to do something 表示建议某人做某事。这里需要动词 advise。"}
+{"headword":"affect","sentence":"A small change in temperature can affect how quickly the ice melts.","distractors":["effect","accept","except"],"explanation_zh":"气温变化会影响冰融化的速度。can 后用动词原形，affect 在这里表示影响。"}
+{"headword":"ago","sentence":"I posted the letter exactly three days ago.","distractors":["since","during","until"],"explanation_zh":"从说话时间向过去数三天，用 three days ago。"}
+{"headword":"allowed","sentence":"Only guide dogs are allowed inside this building; other pets must stay outside.","distractors":["aloud","allied","alike"],"explanation_zh":"be allowed 表示得到许可。aloud 是副词，表示出声地。"}
+{"headword":"aloud","sentence":"Please read the poem aloud so everyone at the back can hear it.","distractors":["allowed","silent","inward"],"explanation_zh":"让后排听见，需要把诗大声读出来，read aloud 表示出声朗读。"}
+{"headword":"already","sentence":"By the time I got to the station, the train had already left.","distractors":["yet","ago","ever"],"explanation_zh":"我到车站时火车早已开走，肯定句中用 already 表示已经。"}
+{"headword":"although","sentence":"Although the suitcase looked small, it was too heavy for me to lift.","distractors":["because","unless","during"],"explanation_zh":"箱子看着小却重得提不动，两件事形成让步关系，用 although。"}
+{"headword":"among","sentence":"The prize money was shared equally among all nine members of the winning team.","distractors":["beside","during","onto"],"explanation_zh":"奖金在九名队员中平均分配。among 表示在一个群体的成员之间。"}
+{"headword":"an","sentence":"They waited for an hour before the bus finally arrived.","distractors":["a","many","those"],"explanation_zh":"hour 的 h 不发音，开头是元音。表达一个小时时用 an hour。"}
+{"headword":"and","sentence":"Please bring both your passport and your boarding pass.","distractors":["or","but","nor"],"explanation_zh":"both … and … 把两个都需要的物品连起来。"}
+{"headword":"another","sentence":"This cup is cracked. Could I have another one instead?","distractors":["other","others","each"],"explanation_zh":"要换一个杯子，用 another one。other 通常修饰复数名词或与限定词连用。"}
+{"headword":"arrive","sentence":"What time will we arrive at the station?","distractors":["reach","enter","visit"],"explanation_zh":"在表示到达小地点的结构中，用 arrive at。reach 可直接接地点。"}
+{"headword":"at","sentence":"The concert starts at exactly seven o’clock tonight.","distractors":["on","in","during"],"explanation_zh":"表示七点整这一具体时刻，时间前用 at。"}
+{"headword":"be","sentence":"Please be patient while the soup cools.","distractors":["am","is","are"],"explanation_zh":"祈使句以动词原形开头。表达请耐心等候用 be patient。"}
+{"headword":"because","sentence":"The match was cancelled because the field was flooded and unsafe to play on.","distractors":["although","unless","despite"],"explanation_zh":"球场进水且不安全是取消比赛的原因。because 后接完整的原因从句。"}
+{"headword":"between","sentence":"The number seven falls between six and eight.","distractors":["among","during","beyond"],"explanation_zh":"指出两个明确的端点时，用 between … and …。"}
+{"headword":"borrow","sentence":"I forgot my ruler. May I borrow yours until the end of class?","distractors":["lend","owe","return"],"explanation_zh":"说话者想从对方那里借入尺子，下课归还。借入用 borrow，借出用 lend。"}
+{"headword":"both","sentence":"She can play both the violin and the piano equally well.","distractors":["either","neither","every"],"explanation_zh":"两种乐器都会演奏，成对用 both … and …。"}
+{"headword":"bring","sentence":"When you come to my house, please bring the book with you.","distractors":["fetching","brought","bringing"],"explanation_zh":"从对方所在处把书带到说话者家里，用 bring。please 后接动词原形。"}
+{"headword":"can","sentence":"After six months of lessons, I can swim the whole length of the pool unaided.","distractors":["able","capable","ability"],"explanation_zh":"后面直接接动词原形 swim，表示有这项能力，用情态动词 can。"}
+{"headword":"cancel","sentence":"The customer no longer wants the order. Please cancel it and refund the payment.","distractors":["confirm","ship","renew"],"explanation_zh":"顾客已经不想要这份订单，并要求退款，所以要取消订单。confirm 是确认，ship 是发货，renew 是续订。"}
+{"headword":"carry","sentence":"The suitcase has a handle so that you can carry it from the taxi to the door.","distractors":["wear","dress","fit"],"explanation_zh":"用提手把箱子从一处拿到另一处，用 carry。"}
+{"headword":"choose","sentence":"You may choose either the blue ticket or the green one, but only one.","distractors":["choice","chose","chosen"],"explanation_zh":"这里要在两张票中选择一张。情态动词 may 后接原形 choose。"}
+{"headword":"cost","sentence":"How much did this ticket cost you when you bought it?","distractors":["spend","pay","owe"],"explanation_zh":"票作主语，表示某物花了某人多少钱，用 cost。"}
+{"headword":"desert","sentence":"Our guide led us across a hot, dry desert where almost no rain falls.","distractors":["dessert","harbour","forest"],"explanation_zh":"炎热干燥、几乎无雨的地带是沙漠 desert。"}
+{"headword":"despite","sentence":"She finished the race despite a painful ankle injury.","distractors":["although","because","unless"],"explanation_zh":"后面是名词短语 a painful ankle injury，表示尽管受伤仍完赛，用 despite。"}
+{"headword":"dessert","sentence":"After the main course, we ordered chocolate cake for dessert.","distractors":["desert","starter","breakfast"],"explanation_zh":"主菜之后的甜点用 dessert，中间有两个 s。"}
+{"headword":"do","sentence":"What do you usually eat for breakfast?","distractors":["does","is","are"],"explanation_zh":"主语是 you，实义动词是 eat，这个一般现在时疑问句用助动词 do。"}
+{"headword":"during","sentence":"Please keep your phone silent during the performance, from the first note to the last.","distractors":["since","ago","while"],"explanation_zh":"the performance 是名词短语，表示演出期间用 during。while 通常引导从句。"}
+{"headword":"each","sentence":"The two runners each received a medal of their own.","distractors":["every","another","either"],"explanation_zh":"each 可以放在复数主语后，表示两名选手每人各得一块奖牌。"}
+{"headword":"early","sentence":"The appointment was at ten, but I arrived at nine thirty, half an hour early.","distractors":["late","later","slowly"],"explanation_zh":"比约定时间提前半小时到，用 early。"}
+{"headword":"effect","sentence":"The new bus lane had an immediate effect on travel times.","distractors":["affect","effort","event"],"explanation_zh":"have an effect on 表示对……有影响。an immediate 后需要名词 effect。"}
+{"headword":"either","sentence":"You may choose either the window seat or the aisle seat, but only one.","distractors":["neither","both","every"],"explanation_zh":"两个座位任选其一，用 either … or …。"}
+{"headword":"empty","sentence":"I poured out every last drop. The bottle is now completely empty.","distractors":["full","heavy","sealed"],"explanation_zh":"最后一滴也倒尽了，瓶子里已经空了，用 empty。"}
+{"headword":"except","sentence":"The library opens every day except Sunday, when the doors stay locked.","distractors":["accept","expect","during"],"explanation_zh":"图书馆只有周日闭馆。except 在这里引出被排除的那一天。"}
+{"headword":"fewer","sentence":"After two chairs broke, there were fewer chairs in the room than before.","distractors":["fewest","much","little"],"explanation_zh":"chairs 是可数名词复数。和之前比较数量，用 few 的比较级 fewer。"}
+{"headword":"full","sentence":"There is no room for another passenger because the bus is full.","distractors":["empty","vacant","hollow"],"explanation_zh":"公交车没有空位了，表示满员用 full。"}
+{"headword":"go","sentence":"As part of my current routine, I go to work by train every weekday.","distractors":["goes","going","gone"],"explanation_zh":"这里描述现在的习惯。主语是 I，一般现在时用 go。"}
+{"headword":"he","sentence":"When I asked my father who had baked the bread, he smiled and nodded.","distractors":["she","we","they"],"explanation_zh":"空格回指前面的 my father，作主语时用 he。"}
+{"headword":"hear","sentence":"Even with the window closed, I can hear the bells across the street.","distractors":["listen","sound","speak"],"explanation_zh":"这里强调听得到钟声，用 hear，后面可直接接 the bells。listen 表示主动听，接对象时通常用 to。"}
+{"headword":"if","sentence":"I will take an umbrella only if it rains.","distractors":["unless","during","despite"],"explanation_zh":"only if 引出必要条件。这里表示只有下雨才带伞。"}
+{"headword":"in","sentence":"The letter was sealed inside an envelope, so we found it in the envelope.","distractors":["under","behind","beside"],"explanation_zh":"信封把信包在里面，表示在内部用 in。"}
+{"headword":"it","sentence":"I repaired my bike yesterday. Now it works perfectly again.","distractors":["he","she","they"],"explanation_zh":"这里回指前一句的单数物品 my bike，用代词 it。"}
+{"headword":"its","sentence":"The bird spread its wings and flew over the wall.","distractors":["it's","it","itself"],"explanation_zh":"wings 是这只鸟的翅膀，前面需要表示所属关系的 its。"}
+{"headword":"later","sentence":"The first bus left at nine and the second left ten minutes later.","distractors":["ago","since","during"],"explanation_zh":"以第一班车的出发时间为参照，晚十分钟用 ten minutes later。"}
+{"headword":"learn","sentence":"As a beginner taking her first lesson, she hopes to learn how to swim.","distractors":["teach","instruct","coach"],"explanation_zh":"初学者的目标是自己学会游泳，用 learn how to swim。"}
+{"headword":"leave","sentence":"Please leave this envelope on my desk so I can collect it tomorrow.","distractors":["depart","arrive","belong"],"explanation_zh":"leave something somewhere 表示把物品留在某处。"}
+{"headword":"lend","sentence":"Could you lend me your pen for a minute? I will give it straight back.","distractors":["borrow","owe","keep"],"explanation_zh":"主语 you 把笔借给说话者，所以用 lend。lend somebody something 表示把某物借给某人。"}
+{"headword":"less","sentence":"This bottle contains less water than that one, although both bottles are the same size.","distractors":["fewer","fewest","many"],"explanation_zh":"water 在这里是不可数名词，比较水量用 less。"}
+{"headword":"listen","sentence":"Please listen to the second recording and write down the station name.","distractors":["hear","sound","speak"],"explanation_zh":"这里要求有意识地听录音。listen to 是主动听某个对象。"}
+{"headword":"look","sentence":"Please look at the map and find the nearest bridge.","distractors":["see","watch","notice"],"explanation_zh":"表达把目光投向地图，用 look at the map。"}
+{"headword":"loose","sentence":"The lid is loose, so tighten it before you put the jar away.","distractors":["lose","loss","lost"],"explanation_zh":"需要拧紧说明盖子是松的。loose 是形容词，lose 是丢失。"}
+{"headword":"lose","sentence":"Keep the key in this pocket so you do not lose it on the way home.","distractors":["loose","loss","loser"],"explanation_zh":"把钥匙放好是为了防止丢失。do not 后接动词原形 lose。"}
+{"headword":"neither","sentence":"Neither the printer nor the scanner works, so both need repair.","distractors":["either","both","every"],"explanation_zh":"两台设备都坏了，用 neither … nor … 表示两者都不。"}
+{"headword":"of","sentence":"The lid of this jar is made from recycled metal.","distractors":["during","than","despite"],"explanation_zh":"of 连接 lid 和 jar，表示这是这个罐子的盖子。"}
+{"headword":"or","sentence":"You may have either tea or coffee with your meal.","distractors":["and","but","nor"],"explanation_zh":"either … or … 表示从茶和咖啡中任选其一。"}
+{"headword":"other","sentence":"One glove is on the table. Where is the other one in the pair?","distractors":["another","others","every"],"explanation_zh":"一双手套中的另一只已经确定，用 the other one。"}
+{"headword":"pay","sentence":"Please pay the cashier for your groceries before you leave.","distractors":["spend","cost","price"],"explanation_zh":"向收银员付钱购买商品，用 pay somebody for something。"}
+{"headword":"practice","sentence":"Daily practice at the piano helped her play the piece from memory.","distractors":["practised","rehearse","practises"],"explanation_zh":"这里需要表示日常练习的名词 practice，整段名词短语作句子的主语。"}
+{"headword":"price","sentence":"The label shows the price of the coat in euros.","distractors":["prize","praise","pride"],"explanation_zh":"以欧元标在衣服标签上的是价格 price。prize 表示奖品。"}
+{"headword":"quiet","sentence":"The baby is asleep, so please keep the room quiet.","distractors":["quite","quit","quilt"],"explanation_zh":"keep the room quiet 表示让房间保持安静。quiet 是形容词，quite 是副词。"}
+{"headword":"quite","sentence":"The instructions were quite clear, so nobody needed extra help.","distractors":["quiet","quit","quilt"],"explanation_zh":"修饰形容词 clear 要用程度副词 quite，表示相当清楚。"}
+{"headword":"raise","sentence":"If you know the answer, please raise your hand so I can see it.","distractors":["rise","arise","arose"],"explanation_zh":"raise 是及物动词，后面直接接被举起的 your hand。rise 表示主体自己升起。"}
+{"headword":"reach","sentence":"We hope to reach our destination before dark.","distractors":["arrive","remain","belong"],"explanation_zh":"destination 直接作宾语，表示到达用及物动词 reach。"}
+{"headword":"receipt","sentence":"After I paid, the cashier handed me a receipt showing the total and the date.","distractors":["recipe","menu","coupon"],"explanation_zh":"付款后打印的凭据是 receipt。recipe 是食谱，coupon 是优惠券。"}
+{"headword":"recipe","sentence":"This recipe lists the ingredients and explains how to bake the bread.","distractors":["receipt","invoice","menu"],"explanation_zh":"列出原料和烘焙步骤的是食谱 recipe。receipt 是收据。"}
+{"headword":"remember","sentence":"I can still remember my first teacher’s face after all these years.","distractors":["remind","repeat","return"],"explanation_zh":"说话者自己仍然记得老师的脸，用 remember。remind 常指提醒别人。"}
+{"headword":"remind","sentence":"Please remind me to take my passport when we leave for the airport.","distractors":["remember","repeat","remain"],"explanation_zh":"提醒某人做某事，用 remind somebody to do something。"}
+{"headword":"rise","sentence":"Warm air will rise above the cooler air without anyone lifting it.","distractors":["raise","rose","risen"],"explanation_zh":"空气自己上升，用不及物动词 rise。will 后用动词原形。"}
+{"headword":"say","sentence":"What did the note say? Please read its exact words aloud.","distractors":["tell","speak","talk"],"explanation_zh":"询问书面文字写了什么，可以说 What did the note say?"}
+{"headword":"see","sentence":"The fog was so thick that I could not see the sign right in front of me.","distractors":["look","listen","hear"],"explanation_zh":"雾太浓导致看不见眼前的标志，用 see 表示视觉感知。"}
+{"headword":"since","sentence":"She has worked here since the day the shop opened.","distractors":["for","during","until"],"explanation_zh":"开店那天是一直工作到现在的起点，表示自那时起用 since。"}
+{"headword":"speak","sentence":"At home she uses Spanish, but at work she must speak French.","distractors":["tell","say","talk"],"explanation_zh":"表示讲某种语言，用 speak 加语言名称。"}
+{"headword":"spend","sentence":"We plan to spend two hours exploring the museum.","distractors":["cost","pay","take"],"explanation_zh":"以人作主语，表示花时间做某事，用 spend time doing something。"}
+{"headword":"stationary","sentence":"The speedometer read zero and the car remained stationary at the red light.","distractors":["stationery","mobile","moving"],"explanation_zh":"车速为零、停在红灯前，用 stationary 表示静止。"}
+{"headword":"stationery","sentence":"The new office ordered stationery, including envelopes, pens and writing paper.","distractors":["stationary","furniture","machinery"],"explanation_zh":"信封、笔和信纸属于办公文具 stationery。stationary 是形容词，表示静止的。"}
+{"headword":"still","sentence":"The shop closed an hour ago, but a customer is still waiting outside.","distractors":["ago","evermore","yesterday"],"explanation_zh":"关门已有一小时，等待还在继续。still 放在进行时中表示仍然。"}
+{"headword":"talk","sentence":"We need to talk things over before we decide whether to move.","distractors":["tell","say","speak"],"explanation_zh":"talk things over 表示把事情仔细商量一遍。"}
+{"headword":"teach","sentence":"Can you teach me how to tie this knot? You are the instructor.","distractors":["learn","study","attend"],"explanation_zh":"请求教练传授打结的方法，用 teach somebody how to do something。"}
+{"headword":"tell","sentence":"Could you tell me your name so I can fill in this form?","distractors":["say","speak","talk"],"explanation_zh":"tell 可以直接接人和所说的内容。tell me your name 表示告诉我你的名字。"}
+{"headword":"than","sentence":"The red suitcase is heavier than the blue one.","distractors":["then","that","them"],"explanation_zh":"比较级 heavier 后用 than 引出比较对象。then 通常表示时间或先后次序。"}
+{"headword":"the","sentence":"I found a key and a coin. The key belonged to my sister.","distractors":["an","many","every"],"explanation_zh":"第二句的钥匙就是第一句提到的那一把。再次提及已知对象时，用定冠词 the。"}
+{"headword":"their","sentence":"The twins packed their own lunches before leaving for school.","distractors":["there","they're","them"],"explanation_zh":"lunches 属于这对双胞胎，表示所属用 their。there 表示地点，they're 是 they are。"}
+{"headword":"then","sentence":"First save your work, then close the program.","distractors":["than","that","them"],"explanation_zh":"先保存，再关闭。then 表示接下来的步骤。"}
+{"headword":"there","sentence":"Put the parcel over there, beside the green door.","distractors":["their","they're","theirs"],"explanation_zh":"over there 指那边的位置，后面的绿色门说明具体地点。"}
+{"headword":"through","sentence":"The train went through the tunnel, entering at one end and coming out at the other.","distractors":["above","beside","around"],"explanation_zh":"列车从隧道内部穿过，用 through。around 表示绕开。"}
+{"headword":"to","sentence":"I want to learn French this year.","distractors":["for","by","with"],"explanation_zh":"want 后接不定式时用 want to do，to 后面接动词原形 learn。"}
+{"headword":"unless","sentence":"You cannot enter the members-only room unless you show a valid membership card.","distractors":["because","although","despite"],"explanation_zh":"出示有效会员卡是进门条件。unless 在这里相当于 if you do not。"}
+{"headword":"until","sentence":"The doors stayed locked until the guard arrived with the key.","distractors":["since","despite","during"],"explanation_zh":"门一直锁着，直到守卫带钥匙来。until 引出这种状态结束的时刻。"}
+{"headword":"watch","sentence":"We sat down to watch the entire tennis match on television.","distractors":["look","glance","peek"],"explanation_zh":"有意识地持续观看整场比赛，用 watch。look 后直接接观看对象时通常需要 at。"}
+{"headword":"wear","sentence":"Staff must wear their badges pinned to their shirts throughout the shift.","distractors":["carry","hold","pack"],"explanation_zh":"胸牌固定在衬衫上，表示佩戴用 wear。"}
+{"headword":"weather","sentence":"Heavy rain and strong winds made the weather too dangerous for sailing.","distractors":["whether","feather","leather"],"explanation_zh":"大雨和强风描述的是天气 weather。whether 表示是否。"}
+{"headword":"whether","sentence":"We have not decided whether to travel by train or by bus.","distractors":["weather","rather","neither"],"explanation_zh":"whether to … or … 引出尚未决定的两个选择。"}
+{"headword":"yet","sentence":"We have not received the parcel yet, but we expect it tomorrow.","distractors":["ago","evermore","yesterday"],"explanation_zh":"现在完成时的否定句中，句末的 yet 表示截至现在仍未收到。"}

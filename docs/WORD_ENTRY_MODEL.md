@@ -6,6 +6,8 @@
 
 ## 整体关系图
 
+0.0.5 词卡在 `learning.practice.questions[]` 内携带离线练习。每道题可凭 `question_id` 标识，凭选项 ID 判答。`provenance` 可定位原义项、例句、词形变化或编辑题源。[真实样题与字段](PACKAGES_0.0.5.md#词卡字段)
+
 从 0.0.4 起，Lite、Core、Full 的每张词卡均有 `learning.pronunciation_hint_zh`。例如 trajectory 的 `text` 是「吹·杰克·特·瑞」，`stress` 为 `[2]`。客户端可把第二节「杰克」加粗。兼容 0.0.3 及更早词包时，按可选字段读取。完整示例与来源枚举见[汉字读音接入说明](PACKAGES_0.0.4.md)。
 
 <!-- leximeet-diagram: figure-ca0f46d9ea-01 -->
@@ -389,10 +391,10 @@ python3 -m leximeet_dictionary learning-export --core dist/v0.0.1/core.entries.j
 | `learning.lexical.antonyms[]`           | 反义词                                | 已预留   |
 | `learning.lexical.related_words[]`      | 同根词、派生词                        | 已预留   |
 | `learning.lexical.phrases[]`            | 短语与搭配及中文说明                  | 已预留   |
-| `learning.practice.questions[]`         | 选择题、选项、答案、解析、题型        | 已预留   |
+| `learning.practice.questions[]`         | 选择题、选项、答案、解析、题型和来源 | 0.0.5 的 Core 和 Lite 每词 2–3 题，Full 扩展词 0–1 题 |
 | `learning.practice.attested_examples[]` | 带来源信息的真实例句                  | 已预留   |
 | `learning.illustrations[]`              | 图片、替代文本、来源                  | 已预留   |
 | `learning.source_signals[]`             | 词书自有的评级/标记；不擅自解释为词频 | 已预留   |
 | `learning.audio.alternate_candidates[]` | 其他有来源的发音候选                  | 已预留   |
 
-现有 `senses[]` 提供逐义词性、中英释义、普通例句和用法标签，`pronunciations[]` 保存音标，`forms[]` 保存词形。0.0.4 已填充汉字近似读音。其他学习内容按来源逐步补充，AI 生成练习标为模拟题，来源明确的题目或例句另存来源信息。版本安排见[开发路线](ROADMAP.md)。
+现有 `senses[]` 提供逐义词性、中英释义、普通例句和用法标签，`pronunciations[]` 保存音标，`forms[]` 保存词形。0.0.4 加入汉字近似读音，0.0.5 填充核心词的模拟题。引用已有例句的题目通过 `sense_id` 和 `example_index` 指向原文。后续学习内容见[开发路线](ROADMAP.md)。

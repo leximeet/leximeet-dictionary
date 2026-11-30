@@ -1,6 +1,6 @@
 # 词包架构与代码阅读
 
-0.0.4 延续 0.0.3 的五种分层组合，在 Lite、Core 差量与 Full 差量的每张词卡上增加汉字近似读音。词条结构沿用 `leximeet.entry.v2`，清单沿用 `leximeet.release.v3`。汉字读音的字段契约见[0.0.4 接入说明](PACKAGES_0.0.4.md)，早期完整样本见[词条模型](WORD_ENTRY_MODEL.md)。
+0.0.5 在 Lite、Core 和 Full 三层词卡中填充练习题。词卡同时包含题干、选项、正确项和解析，可以离线判答。0.0.4 的汉字读音继续覆盖三个词卡层。词条结构沿用 `leximeet.entry.v2`，清单沿用 `leximeet.release.v3`。[0.0.5 题库](PACKAGES_0.0.5.md) · [0.0.4 汉字读音](PACKAGES_0.0.4.md) · [词条模型](WORD_ENTRY_MODEL.md)
 
 ## 从来源到客户端
 
@@ -45,6 +45,7 @@ flowchart TD
 | [entry_v2.py](../leximeet_dictionary/entry_v2.py)     | 基础词卡 + 同 ID 学习层 → 完整 v2 词卡            | `compose_entry`，保留已有字段；未完成能力使用空数组                 |
 | [release_v3.py](../leximeet_dictionary/release_v3.py) | 固定旧版输入 → 五种组合、共享资产及清单           | `build_layered_release`、`validate_manifest`、深检                  |
 | [release_v4.py](../leximeet_dictionary/release_v4.py) | 原词包、编辑读音与文本音素 → 全量带汉字读音的词卡 | `build_pronunciation_release`、逐词覆盖校验和旧资产复用 |
+| [release_v5.py](../leximeet_dictionary/release_v5.py) | 0.0.4 词包、词条释义、例句和编辑题源 → Core 和 Lite 题库 | `build_practice_release`、`questions_for`、`validate_questions` |
 | [install.py](../leximeet_dictionary/install.py)       | 清单 + 哈希缓存 → 本地索引和安装回执              | `plan_upgrade`、`download_assets`、`build_index`、`install_package` |
 | [compressed.py](../leximeet_dictionary/compressed.py) | 压缩 JSONL → 流式记录                             | 消费端不必把整个词包读入内存                                        |
 | [CLI 入口](../leximeet_dictionary/__main__.py)        | CLI 参数 → 对应构建、验证、安装函数               | 命令入口；正式参数以此处和 `--help` 为准                            |
@@ -101,7 +102,7 @@ lite 包保留 23 个学习目录的完整成员和固定功能词，再按历�
 
 五种组合共享内容和哈希相同的分片。各组合的词条数、下载预算和大小由对应版本的 `release.json` 给出。[0.0.4 覆盖与接入](PACKAGES_0.0.4.md) · [分层协议](PACKAGES_0.0.3.md)
 
-公共词卡中的空 `practice.questions`、`illustrations`、`lexical.synonyms` 等数组表示资源层尚未提供对应内容；不表示应用练习中心不能按真实释义生成题目。Dictionary 不保存用户的练习判分、FSRS 卡片、熟练度或提醒队列。
+每个核心词条提供两道基础题，有合适的词形记录时附第三题。Full 独有词条如有可用中文释义则附一道辨义题，其余保留空数组。练习判分记录、FSRS 卡片、熟练度和提醒队列由应用的用户库保存。
 
 ## 安装失败为何不损坏旧版本
 

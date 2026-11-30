@@ -16,6 +16,10 @@ from pathlib import Path
 from .builder import canonical, file_hash, lookup_key
 from .compressed import COMPRESSION, check_compressor, json_lines, write_record, writer
 from .entry_v2 import SCHEMA as ENTRY_SCHEMA, compose_entry
+from .practice import (
+    CORE_LAYERS, COVERED, LITE_COMPRESSION_LEVEL, PRACTICE_REVISION, QUESTION_COUNT,
+    VERSION as PRACTICE_VERSION, validate_questions,
+)
 from .pronunciation_zh import (
     HINT_COMPRESSION_LEVEL, HINT_COUNT, HINT_FIELD, HINT_VERSION, valid_hint,
 )
@@ -383,8 +387,13 @@ def build_layered_release(base: Path, full_entries: Path, source_lock: Path, out
 
 def validate_manifest(manifest: dict, manifest_bytes: int) -> None:
     """不依赖已下载数据的协议检查，客户端下载任何资产之前先执行。"""
-    has_hints = manifest.get("dictionary_version") == HINT_VERSION
-    if (manifest.get("schema_version") != SCHEMA or manifest.get("dictionary_version") not in (VERSION, HINT_VERSION)
+    version = manifest.get("dictionary_version")
+    has_practice = version == PRACTICE_VERSION
+    revision = manifest.get("practice_revision", 1)
+    if has_practice and (type(revision) is not int or revision not in (1, PRACTICE_REVISION)):
+        raise ValueError("未知的词条题库修订号")
+    has_hints = version in (HINT_VERSION, PRACTICE_VERSION)
+    if (manifest.get("schema_version") != SCHEMA or version not in (VERSION, HINT_VERSION, PRACTICE_VERSION)
             or manifest.get("entry_schema") != ENTRY_SCHEMA
             or manifest.get("manifest_bytes") != manifest_bytes
             or set(manifest.get("editions", {})) != set(EDITION_LAYERS)
@@ -395,6 +404,8 @@ def validate_manifest(manifest: dict, manifest_bytes: int) -> None:
             or manifest.get("compression") != COMPRESSION):
         raise ValueError("分层词包清单结构、版本或大小无效")
     assets = manifest["assets"]
+    if has_practice and "practice-sources.lock.json" not in manifest["common_assets"]:
+        raise ValueError("题库来源锁未加入公共资产")
     used = set(manifest["common_assets"] + manifest["audio_common_assets"])
     for name, meta in assets.items():
         asset_path(Path("."), name)
@@ -412,9 +423,20 @@ def validate_manifest(manifest: dict, manifest_bytes: int) -> None:
                     or not 0 <= layer.get("mnemonic_covered_entry_count", -1) <= layer.get("entry_count", -1)):
                 raise ValueError("词卡层结构无效")
             if has_hints:
+                level = LITE_COMPRESSION_LEVEL if has_practice and name == "lite-entries" else HINT_COMPRESSION_LEVEL
                 if (type(layer.get(HINT_COUNT)) is not int or layer[HINT_COUNT] != layer["entry_count"]
-                        or layer.get("compression_level") != HINT_COMPRESSION_LEVEL):
+                        or layer.get("compression_level") != level):
                     raise ValueError("汉字读音层覆盖数或压缩参数无效")
+            if has_practice:
+                covered, count = layer.get(COVERED), layer.get(QUESTION_COUNT)
+                if type(covered) is not int or type(count) is not int or not 0 <= covered <= layer["entry_count"]:
+                    raise ValueError("词卡层题库覆盖数或题量无效")
+                if name in CORE_LAYERS:
+                    maximum = 3 if revision == PRACTICE_REVISION else 2
+                    if covered != layer["entry_count"] or not 2 * covered <= count <= maximum * covered:
+                        raise ValueError("核心词卡层题量或覆盖数无效")
+                elif count != covered or (revision == 1 and covered):
+                    raise ValueError("补充词卡层题量或覆盖数无效")
         elif layer.get("kind") == "audio":
             if (layer.get("index") not in layer["assets"]
                     or assets.get(layer["index"], {}).get("kind") != "audio-index"
@@ -448,6 +470,9 @@ def validate_manifest(manifest: dict, manifest_bytes: int) -> None:
         if has_hints and (type(edition.get(HINT_COUNT)) is not int or edition[HINT_COUNT] != sum(
                 manifest["layers"][layer][HINT_COUNT] for layer in entry_layers)):
             raise ValueError("组合的汉字读音覆盖数无效")
+        if has_practice and any(type(edition.get(k)) is not int or edition[k] != sum(
+                manifest["layers"][layer][k] for layer in entry_layers) for k in (COVERED, QUESTION_COUNT)):
+            raise ValueError("组合的题库覆盖数或题量无效")
         if name.startswith("lite-") and edition["download_bytes"] >= manifest["lite_cap_bytes"]:
             raise ValueError("lite 超过下载预算")
 
@@ -482,14 +507,16 @@ def verify_layered_release(root: Path, edition: str | None = None, deep: bool = 
     layer_ids, keys, catalog_counts = {}, {}, {}
     entry_layers = {layer for key in chosen for layer in manifest["editions"][key]["entry_layers"]}
     all_ids = set()
+    has_practice = manifest["dictionary_version"] == PRACTICE_VERSION
     for layer_name in entry_layers:
         layer = manifest["layers"][layer_name]
         ids, lookup_keys, notes = set(), set(), 0
+        covered, questions = 0, 0
         for name in layer["assets"]:
             for entry in json_lines(asset_path(root, name)):
                 eid = entry["entry_id"]
                 card = entry["learning"]
-                if (manifest["dictionary_version"] == HINT_VERSION
+                if (manifest["dictionary_version"] in (HINT_VERSION, PRACTICE_VERSION)
                         and not valid_hint(card.get(HINT_FIELD), entry.get("pronunciations", []))):
                     raise ValueError(f"词条缺少有效汉字读音：{entry['headword']}")
                 if (eid in all_ids or entry.get("schema_version") != ENTRY_SCHEMA
@@ -500,6 +527,12 @@ def verify_layered_release(root: Path, edition: str | None = None, deep: bool = 
                         or not isinstance(card["practice"].get("questions"), list)
                         or not isinstance(card["practice"].get("attested_examples"), list)):
                     raise ValueError("词卡结构或分层去重无效")
+                if has_practice:
+                    validate_questions(entry, supplemental=layer_name not in CORE_LAYERS,
+                                       expanded=manifest.get("practice_revision") == PRACTICE_REVISION)
+                    count = len(card["practice"]["questions"])
+                    covered += bool(count)
+                    questions += count
                 senses = {sense["sense_id"] for sense in entry["senses"]}
                 memberships = set()
                 for member in card["collections"]:
@@ -518,6 +551,8 @@ def verify_layered_release(root: Path, edition: str | None = None, deep: bool = 
                 notes += bool(card["mnemonics"])
         if len(ids) != layer["entry_count"] or notes != layer["mnemonic_covered_entry_count"]:
             raise ValueError("词卡层覆盖数不一致")
+        if has_practice and (covered != layer[COVERED] or questions != layer[QUESTION_COUNT]):
+            raise ValueError("题库逐词统计与清单不符")
         layer_ids[layer_name], keys[layer_name] = ids, lookup_keys
     lite_ids = layer_ids["lite-entries"]
     if (len(lite_ids) != selection["selected_entry_count"]

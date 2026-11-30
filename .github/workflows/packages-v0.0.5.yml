@@ -1,0 +1,79 @@
+name: Release 0.0.5 dictionary
+
+on:
+  push:
+    tags: ['v0.0.5']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dictionary-v0.0.5-release
+  cancel-in-progress: false
+
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/v0.0.5
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: 运行词卡、判答与安装回归测试
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests -v
+      - name: 获取固定的上版词包
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v0.0.4 --repo leximeet/leximeet-dictionary --dir build/v0.0.4 --pattern '*'
+      - name: 构建词包并逐词核对五种组合
+        run: |
+          python -m leximeet_dictionary package-build --base build/v0.0.4 --out dist/v0.0.5 > build/manifest.json
+          sha256sum --check sources/practice-release-v0.0.5.sha256
+          python -m leximeet_dictionary package-verify dist/v0.0.5 --deep > build/deep.json
+          python -m scripts.audit_practice --base build/v0.0.4 --release dist/v0.0.5
+          node scripts/check_practice_client.mjs dist/v0.0.5
+      - name: 安装 Lite、Core 和 Full 并离线作答
+        run: |
+          for edition in lite-audio core-text full-text; do
+            python -m leximeet_dictionary package-install dist/v0.0.5 --edition "$edition" \
+              --source dist/v0.0.5 --cache build/cache --out "build/$edition" > "build/$edition.json"
+          done
+          python - <<'PY'
+          import json
+          import subprocess
+          import sys
+          from pathlib import Path
+          from leximeet_dictionary.builder import lookup
+          from leximeet_dictionary.install import installed_database
+
+          for edition, word, number, answer in (
+                  ("lite-audio", "cancel", 2, "cancel"),
+                  ("core-text", "write", 3, "wrote"),
+                  ("full-text", "800-pound gorilla", 1, "因强大而无需顾忌其他的人或物")):
+              installation = Path("build") / edition
+              card = lookup(installed_database(installation), word)[0]
+              assert card["learning"]["pronunciation_hint_zh"]["text"]
+              command = [sys.executable, "-m", "leximeet_dictionary", "quiz", "--installed",
+                         str(installation), word, "--question", str(number)]
+              question = json.loads(subprocess.check_output(command))
+              assert "answer" not in question and len(question["choices"]) == 4
+              selected = next(c["id"] for c in question["choices"] if c["text"] == answer)
+              result = json.loads(subprocess.check_output([*command, "--answer", selected]))
+              assert result["correct"] and result["answer"]["explanation_zh"]
+          PY
+      - name: 上传词包，核对 GitHub 资产摘要并公开发布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m scripts.publish_v3 --root dist/v0.0.5 \
+            --repo "$GITHUB_REPOSITORY" --notes docs/RELEASE_NOTES_0.0.5.md

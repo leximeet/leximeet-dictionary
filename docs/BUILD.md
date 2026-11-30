@@ -1,5 +1,25 @@
 # 构建、校验与发布
 
+## 0.0.5 离线词条题库
+
+从官方 0.0.4 词包重建。以下命令可在仓库根目录用 fish、bash 或 zsh 执行。已有完整的 `dist/v0.0.4` 时可直接用作 `--base`。生成新版本时 `--out` 指向空目录。
+
+```sh
+python3 -m venv build/venv-v005
+build/venv-v005/bin/python -m pip install -r requirements.txt
+gh release download v0.0.4 --repo leximeet/leximeet-dictionary --dir downloads/v0.0.4 --pattern '*' --skip-existing
+build/venv-v005/bin/python -m leximeet_dictionary package-build --base downloads/v0.0.4 --out dist/v0.0.5
+build/venv-v005/bin/python -m leximeet_dictionary package-verify dist/v0.0.5 --deep
+build/venv-v005/bin/python -m scripts.audit_practice --base downloads/v0.0.4 --release dist/v0.0.5
+build/venv-v005/bin/python -m unittest discover -s tests -v
+```
+
+使用 Node.js 24 或更高版本，可运行 `node scripts/check_practice_client.mjs dist/v0.0.5` 验证 JavaScript 逐行解压、读取整张词卡及按选项 ID 判答。发行工作流也会运行这项检查。
+
+构建器逐文件检查 0.0.4 的大小与哈希，核对编辑题源，再将练习写入三层词卡。审计会逐词对比旧字段，检查每道题的依据，并复核继承的录音、目录和许可。Lite 词卡采用 Zstandard 19 级压缩，两个 Lite 组合均低于 100 MB。[本地试做](PACKAGES_0.0.5.md#做一道题)
+
+推送 `v0.0.5` 标签时，GitHub Actions 会从固定的 0.0.4 资产重建，核对发布清单的 SHA-256，并依次验证 Lite 有声、Core 文字和 Full 文字的离线判答。工作流核对 GitHub 每个附件的大小和摘要后发布。手动重跑读取同一标签。[发版工作流](../.github/workflows/packages-v0.0.5.yml) · [清单摘要](../sources/practice-release-v0.0.5.sha256)
+
 ## 0.0.4 汉字近似读音
 
 在仓库根目录运行以下命令。Python 3.11+ 的虚拟环境可直接在 fish、zsh 和 bash 中调用。

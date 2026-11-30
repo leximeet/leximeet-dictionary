@@ -30,6 +30,11 @@ def parser() -> argparse.ArgumentParser:
     lookup_view = lookup_cmd.add_mutually_exclusive_group()
     lookup_view.add_argument("--wordnet", action="store_true", help="同时展示未对齐的 WordNet 候选概念")
     lookup_view.add_argument("--pronunciation-zh", action="store_true", help="用汉字显示近似读音、重音和跟读提示")
+    quiz = commands.add_parser("quiz", help="离线试做词条练习，提交选项后查看解析")
+    quiz.add_argument("--installed", type=Path, required=True, help="参考安装器的安装目录")
+    quiz.add_argument("word", help="要练习的词头")
+    quiz.add_argument("--question", type=int, default=1, help="词卡内的题号，从 1 开始")
+    quiz.add_argument("--answer", type=str.upper, choices=list("ABCD"), help="要提交的选项 ID")
     verify_cmd = commands.add_parser("verify", help="核对所有产物的哈希和 SQLite 完整性")
     verify_cmd.add_argument("directory", type=Path)
     verify_cmd.add_argument("--deep", action="store_true", help="逐行比对 SQLite、JSONL、核心包及引用关系")
@@ -122,8 +127,8 @@ def parser() -> argparse.ArgumentParser:
     core_release_verify = commands.add_parser("core-release-verify", help="核验 0.0.2 核心词包")
     core_release_verify.add_argument("directory", type=Path)
     core_release_verify.add_argument("--deep", action="store_true")
-    package_build = commands.add_parser("package-build", help="从 0.0.3 构建带汉字近似读音的 0.0.4")
-    package_build.add_argument("--base", type=Path, required=True, help="官方 0.0.3 目录，重建旧版时使用 0.0.2")
+    package_build = commands.add_parser("package-build", help="从上一版词包构建下一版；0.0.4 → 0.0.5 加入题库")
+    package_build.add_argument("--base", type=Path, required=True, help="上一版官方词包目录")
     package_build.add_argument("--full", type=Path, help="重建 0.0.3 时传入官方 0.0.1 full.entries.jsonl.gz")
     package_build.add_argument("--lock", type=Path, help="目标版本的来源锁")
     package_build.add_argument("--function-words", type=Path, help="0.0.3 选词使用的功能词表")
@@ -199,10 +204,19 @@ def main() -> None:
         result = verify_core_release(args.directory, args.deep)
     elif args.command == "package-build":
         if args.full is None:
+            from .pronunciation_zh import HINT_VERSION
+            from .release_v3 import VERSION as LAYERED_VERSION, read_manifest
             from .release_v4 import SOURCE_LOCK, build_pronunciation_release
+            from .release_v5 import SOURCE_LOCK as PRACTICE_LOCK, build_practice_release
             if any(x is not None for x in (args.lite_mb, args.shard_mib, args.function_words)):
-                raise ValueError("0.0.4 继承原词表和分片，选词选项仅用于 --full 重建 0.0.3")
-            manifest = build_pronunciation_release(args.base, args.out, args.lock or SOURCE_LOCK)
+                raise ValueError("选词选项仅用于 --full 重建 0.0.3")
+            version = read_manifest(args.base)["dictionary_version"]
+            if version == HINT_VERSION:
+                manifest = build_practice_release(args.base, args.out, args.lock or PRACTICE_LOCK)
+            elif version == LAYERED_VERSION:
+                manifest = build_pronunciation_release(args.base, args.out, args.lock or SOURCE_LOCK)
+            else:
+                raise ValueError(f"没有从 {version} 继续升级的构建规则")
         else:
             from .release_v3 import LITE_CAP_BYTES, SHARD_BYTES, build_layered_release
             manifest = build_layered_release(
@@ -225,6 +239,18 @@ def main() -> None:
     elif args.command == "package-audio":
         from .install import extract_installed_audio
         result = extract_installed_audio(args.directory, args.entry_id, args.out)
+    elif args.command == "quiz":
+        from .install import installed_database
+        from .practice import quiz_view
+        entries = lookup(installed_database(args.installed), args.word)
+        if not entries:
+            raise SystemExit(f"未查到「{args.word}」。")
+        if len(entries) > 1 and entries[0]["headword"] != args.word:
+            raise SystemExit("请用准确词头选择：" + "、".join(e["headword"] for e in entries))
+        try:
+            result = quiz_view(entries[0], args.question, args.answer)
+        except ValueError as error:
+            raise SystemExit(str(error)) from error
     elif args.command == "lookup":
         db_path = args.db
         if args.installed:

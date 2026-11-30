@@ -43,5 +43,10 @@ def json_lines(path: Path):
                     yield json.loads(line)
 
 
-def write_record(stream, value: dict) -> None:
-    stream.write((canonical(value) + "\n").encode("utf-8"))
+def write_record(stream, value: dict, *, escape_line_separators: bool = False) -> None:
+    text = canonical(value)
+    if escape_line_separators:
+        # 例句内的换行标记对 JSON 合法，但某些逐行读取器会误分词卡。转义后 JSON 值相同。
+        # 仅从 0.0.5 开启，以便旧版本仍可按原摘要重建。
+        text = text.replace("\u0085", r"\u0085").replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
+    stream.write((text + "\n").encode("utf-8"))
